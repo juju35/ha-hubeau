@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 - 2026-12-22
+
+### Performance
+- The card looks at the entities of its place only, not at the whole home for each of its changes.
+- The tap water analyses, several megabytes for some networks, are read without holding Home Assistant back.
+
 ## 1.0.1 - 2026-12-22
 
 ### Fixes

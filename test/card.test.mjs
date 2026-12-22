@@ -159,7 +159,7 @@ test('mini card: the readings as chips, zoomed it is the full card, folded again
   assert.equal(card.getCardSize(), 2);
   card._zoomed = true;
   card._sig = null;
-  card.hass = card._hass;
+  card._render();
   assert.match(html(card), /class="cut"/);
   card._onOutside({ composedPath: () => [] });
   assert.doesNotMatch(html(card), /class="cut"/);
@@ -180,4 +180,14 @@ test('names of the services are escaped', () => {
 test('both cards are offered in the card picker, with a preview', () => {
   const { context } = load();
   assert.deepEqual(JSON.parse(JSON.stringify(context.customCards.map((card) => [card.type, card.preview]))), [['hubeau-card', true], ['hubeau-mini-card', true]]);
+});
+
+test('another entity of the home does not redraw the card, one of the place does', () => {
+  const first = hass();
+  const card = render(first);
+  card._sig = 'kept';
+  card.hass = { ...first, states: { ...first.states, 'light.kitchen': { state: 'on', attributes: {} } } };
+  assert.equal(card._sig, 'kept');
+  card.hass = { ...first, states: { ...first.states, 'sensor.river_level': { state: '1.9', attributes: {} } } };
+  assert.notEqual(card._sig, 'kept');
 });

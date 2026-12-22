@@ -161,7 +161,7 @@ def groundwater(days: list[tuple[date, float]], live: tuple[datetime, float] | N
     # Against the same week of the other years, not the month: the level can move a lot within one.
     season: dict[int, list[float]] = defaultdict(list)
     for day, depth in days:
-        for year in (day.year, day.year + 1):
+        for year in (day.year - 1, day.year, day.year + 1):
             # A leap day counts as the day before.
             same = last.replace(year=year, day=min(last.day, 28) if last.month == FEBRUARY else last.day)
             if year < last.year and abs((day - same).days) <= SEASON_DAYS:

@@ -97,6 +97,13 @@ def test_groundwater_against_the_same_season() -> None:
     assert analysis.groundwater(days, (NOW, 5.0), TODAY).state == "very_high"
 
 
+def test_groundwater_season_goes_over_new_year() -> None:
+    """At the end of December, the first days of January of the same winter count too."""
+    today = date(2026, 12, 31)
+    days = [(date(year, 1, 5), 10.0) for year in range(2015, 2027)] + [(today, 9.0)]
+    assert analysis.groundwater(days, None, today).state is not None
+
+
 def test_groundwater_short_history() -> None:
     water = analysis.groundwater(_days(2), None, TODAY)
     assert water.depth is not None

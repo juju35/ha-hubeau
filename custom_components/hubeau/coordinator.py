@@ -117,6 +117,11 @@ class WaterCoordinator(DataUpdateCoordinator[WaterData]):
                 if source not in self._result.errors:
                     _LOGGER.warning("%s could not be read, tried again in 15 minutes: %s", source, answer)
                 self._result.errors[source] = str(answer)
+            elif isinstance(answer, Exception):
+                # An answer in a shape never seen: this source alone is lost, the others go on.
+                if source not in self._result.errors:
+                    _LOGGER.error("%s answered something unexpected", source, exc_info=answer)
+                self._result.errors[source] = type(answer).__name__
             elif isinstance(answer, BaseException):
                 raise answer
             else:

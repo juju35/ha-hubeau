@@ -7,6 +7,7 @@ from datetime import timedelta
 import pytest
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import entity_registry as er
 from homeassistant.util import dt as dt_util
 from pytest_homeassistant_custom_component.common import async_fire_time_changed
 from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
@@ -161,3 +162,29 @@ async def test_diagnostics(hass: HomeAssistant, services, entry) -> None:
     assert found["data"]["flood"]["code"] == "AP16"
     assert set(found["sources"]) == {"river", "flood", "past_floods", "tap_water", "groundwater", "drought"}
     assert entry.domain == DOMAIN
+
+
+async def test_errors_do_not_say_where_the_home_is(hass: HomeAssistant, services, entry, caplog) -> None:
+    """The address of a request holds the position: neither the log nor the diagnostics carry it."""
+    _replace(services, api.DROUGHT_URL, status=500)
+    await _setup(hass, entry)
+    assert "HTTP 500" in caplog.text
+    diagnostics = await async_get_config_entry_diagnostics(hass, entry)
+    assert diagnostics["data"]["errors"] == {"drought": f"{api.DROUGHT_URL}: HTTP 500"}
+    assert "lat=" not in caplog.text
+
+
+async def test_answer_in_an_unknown_shape_costs_one_source(hass: HomeAssistant, services, entry) -> None:
+    _replace(services, api.DROUGHT_URL, json=["not a zone"])
+    await _setup(hass, entry)
+    assert hass.states.get("sensor.brimeux_drought").state == "unavailable"
+    assert hass.states.get("sensor.brimeux_river_level").state == "1.2"
+
+
+async def test_source_left_out_later_takes_its_entities_away(hass: HomeAssistant, services, entry) -> None:
+    await _setup(hass, entry)
+    hass.config_entries.async_update_entry(entry, options={"river": None})
+    await hass.async_block_till_done()
+    left = {e.translation_key for e in er.async_entries_for_config_entry(er.async_get(hass), entry.entry_id)}
+    assert "river_level" not in left
+    assert {"flood_vigilance", "tap_water", "drought"} <= left

@@ -8,11 +8,13 @@ from __future__ import annotations
 from homeassistant.const import Platform
 from homeassistant.core import CoreState, HomeAssistant
 from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.typing import ConfigType
 
-from .const import DOMAIN
+from .const import DOMAIN, SOURCE_RIVER
 from .coordinator import WaterConfigEntry, WaterCoordinator
 from .frontend import async_register_resource, async_remove_resource, async_setup_frontend
+from .sensor import SENSORS
 
 PLATFORMS: list[Platform] = [Platform.BINARY_SENSOR, Platform.SENSOR]
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
@@ -34,8 +36,21 @@ async def async_setup_entry(hass: HomeAssistant, entry: WaterConfigEntry) -> boo
     await coordinator.async_config_entry_first_refresh()
     entry.runtime_data = coordinator
     entry.async_on_unload(entry.add_update_listener(_options_updated))
+    _remove_left_out(hass, entry)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True
+
+
+def _remove_left_out(hass: HomeAssistant, entry: WaterConfigEntry) -> None:
+    """Remove the entities of a source, or of an alert level, that the options no longer follow."""
+    coordinator = entry.runtime_data
+    followed = {sensor.key for sensor in SENSORS if sensor.source in coordinator.sources}
+    if SOURCE_RIVER in coordinator.sources and coordinator.river_alert:
+        followed.add("river_alert")
+    registry = er.async_get(hass)
+    for entity in er.async_entries_for_config_entry(registry, entry.entry_id):
+        if entity.translation_key not in followed:
+            registry.async_remove(entity.entity_id)
 
 
 async def _options_updated(hass: HomeAssistant, entry: WaterConfigEntry) -> None:

@@ -87,6 +87,13 @@ def moment(value: Any) -> datetime | None:
     return parsed if parsed.tzinfo else None
 
 
+def _reason(err: Exception) -> str:
+    """Why a request failed, without its address: it holds the position of the place, and this goes to the log."""
+    if isinstance(err, aiohttp.ClientResponseError):
+        return f"HTTP {err.status}"
+    return type(err).__name__
+
+
 class WaterApi:
     """Reads the services; every method raises ``ApiError`` when one does not answer."""
 
@@ -102,7 +109,7 @@ class WaterApi:
                 response.raise_for_status()
                 return await response.json(content_type=None)
         except (aiohttp.ClientError, TimeoutError, ValueError) as err:
-            raise ApiError(f"{url}: {err or type(err).__name__}") from err
+            raise ApiError(f"{url}: {_reason(err)}") from err
 
     async def _data(self, url: str, params: dict[str, Any]) -> list[dict[str, Any]]:
         """The records of a Hub'Eau answer."""
@@ -254,7 +261,7 @@ class WaterApi:
                 response.raise_for_status()
                 return await response.read()
         except (aiohttp.ClientError, TimeoutError) as err:
-            raise ApiError(f"{FLOOD_URL}: {err or type(err).__name__}") from err
+            raise ApiError(f"{FLOOD_URL}: {_reason(err)}") from err
 
     async def async_past_floods(self, station: str) -> list[dict[str, Any]]:
         """The floods remembered at a station, the highest first (none for a station Vigicrues does not follow)."""

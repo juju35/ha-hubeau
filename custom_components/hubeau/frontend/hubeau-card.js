@@ -2,7 +2,7 @@
  * Hub'Eau cards: the river, the tap water, the groundwater and the drought around a place, in one cross-section.
  * Served by the hubeau integration (https://github.com/juju35/ha-hubeau).
  */
-const HUBEAU_CARD_VERSION = '1.0.0';
+const HUBEAU_CARD_VERSION = '1.0.1';
 
 // UI strings, one entry per language (the states are the integration's own words).
 const STRINGS = {

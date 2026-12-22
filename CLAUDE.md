@@ -53,6 +53,8 @@ carries the new version, updated together in one commit:
 ## README layout
 - Header order: H1, then the badge row, then the repo's **own logo** centered under the badges —
   `<p align="center"><img src=".../custom_components/hubeau/brand/icon.png" width="120"></p>`.
+- **Brand logos**: right after the own logo, a centered row of the public services read (Hub'Eau, Vigicrues, VigiEau:
+  `images/*.png`, `height="48"`), each linking to its site; the same in the sources table of « How it works ».
 - Keep image `width`/`height` bounded so it doesn't render oversized (HACS/Marketplace).
 - The README is consumed by the **homeassistant-projects** showcase site at build — keep its
   structure intact. Keep the **Marketplace** install section (badge/button, "Settings →

@@ -1,0 +1,11 @@
+# Changelog
+
+## 1.0.0 - 2026-12-22
+
+### Features
+- **The water around a place** in France, set up from the interface with the nearest stations found by themselves: level, flow and trend of the river, flood vigilance, tap water analysis, groundwater, drought restrictions.
+- **Your alert level**: a sensor turns on when the river reaches it.
+- **Groundwater for the season**: very low to very high, against the same weeks of the past years.
+- **Hub'Eau Card** (`custom:hubeau-card`): a cross-section of the ground where the river and the groundwater stand at their real level; a tap on a label opens its detail.
+- **Hub'Eau Mini Card** (`custom:hubeau-mini-card`): the water on two lines, with a zoom to the full card.
+- Illustrated header with a river under its bridge, night with a dark theme, 22 languages.

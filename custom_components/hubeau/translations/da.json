@@ -1,0 +1,120 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hub'Eau",
+        "description": "Vælg det sted, hvis vand du vil følge. Målingerne kommer fra de offentlige tjenester Hub'Eau, Vigicrues og VigiEau (kun Frankrig).",
+        "data": {
+          "location": "Sted"
+        }
+      },
+      "sources": {
+        "title": "Hub'Eau",
+        "description": "Hvad der skal følges omkring {town}, det nærmeste først. Vælg — for at udelade en kilde.",
+        "data": {
+          "river": "Flodstation",
+          "network": "Drikkevandsnet",
+          "groundwater": "Grundvandsstation"
+        },
+        "data_description": {
+          "river": "Vandstand, vandføring og oversvømmelsesvarsel.",
+          "network": "Din regning eller kommunen angiver det, når der er flere.",
+          "groundwater": "Vandets dybde i jorden."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "De offentlige tjenester kan ikke nås. Prøv igen senere.",
+      "not_in_france": "Dette sted ligger ikke i Frankrig."
+    },
+    "abort": {
+      "already_configured": "Denne by følges allerede."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Hub'Eau",
+        "data": {
+          "river": "Flodstation",
+          "network": "Drikkevandsnet",
+          "groundwater": "Grundvandsstation",
+          "river_alert": "Dit alarmniveau"
+        },
+        "data_description": {
+          "river": "Vandstand, vandføring og oversvømmelsesvarsel.",
+          "network": "Din regning eller kommunen angiver det, når der er flere.",
+          "groundwater": "Vandets dybde i jorden.",
+          "river_alert": "Flodniveau, hvorfra en alarmsensor tændes. Tom: ingen alarm."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "De offentlige tjenester kan ikke nås. Prøv igen senere."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "river_alert": {
+        "name": "Flod over dit alarmniveau"
+      }
+    },
+    "sensor": {
+      "river_level": {
+        "name": "Flodens vandstand"
+      },
+      "river_flow": {
+        "name": "Flodens vandføring"
+      },
+      "river_trend": {
+        "name": "Flodens tendens"
+      },
+      "flood_vigilance": {
+        "name": "Oversvømmelsesvarsel",
+        "state": {
+          "green": "Grøn",
+          "yellow": "Gul",
+          "orange": "Orange",
+          "red": "Rød"
+        }
+      },
+      "tap_water": {
+        "name": "Vand fra hanen",
+        "state": {
+          "compliant": "Godkendt",
+          "attention": "Hold øje",
+          "non_compliant": "Ikke godkendt"
+        }
+      },
+      "hardness": {
+        "name": "Vandets hårdhed"
+      },
+      "nitrates": {
+        "name": "Nitrat"
+      },
+      "groundwater_depth": {
+        "name": "Grundvandsdybde"
+      },
+      "groundwater_level": {
+        "name": "Grundvand for årstiden",
+        "state": {
+          "very_low": "Meget lav",
+          "low": "Lav",
+          "normal": "Normal",
+          "high": "Høj",
+          "very_high": "Meget høj"
+        }
+      },
+      "drought": {
+        "name": "Tørke",
+        "state": {
+          "none": "Ingen",
+          "vigilance": "Årvågenhed",
+          "alert": "Alarm",
+          "reinforced_alert": "Skærpet alarm",
+          "crisis": "Krise"
+        }
+      }
+    }
+  }
+}

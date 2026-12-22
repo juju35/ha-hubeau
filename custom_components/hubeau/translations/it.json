@@ -1,0 +1,120 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hub'Eau",
+        "description": "Scegli il luogo di cui seguire l'acqua. Le misure provengono dai servizi pubblici Hub'Eau, Vigicrues e VigiEau (solo Francia).",
+        "data": {
+          "location": "Luogo"
+        }
+      },
+      "sources": {
+        "title": "Hub'Eau",
+        "description": "Cosa seguire intorno a {town}, dal più vicino. Scegli — per escludere una fonte.",
+        "data": {
+          "river": "Stazione fluviale",
+          "network": "Rete dell'acqua potabile",
+          "groundwater": "Stazione di falda"
+        },
+        "data_description": {
+          "river": "Il livello, la portata e la vigilanza piene.",
+          "network": "La bolletta o il comune la indica se ce ne sono più di una.",
+          "groundwater": "La profondità dell'acqua nel suolo."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "I servizi pubblici non sono raggiungibili. Riprova più tardi.",
+      "not_in_france": "Questo luogo non è in Francia."
+    },
+    "abort": {
+      "already_configured": "Questo comune è già seguito."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Hub'Eau",
+        "data": {
+          "river": "Stazione fluviale",
+          "network": "Rete dell'acqua potabile",
+          "groundwater": "Stazione di falda",
+          "river_alert": "La tua soglia di allerta"
+        },
+        "data_description": {
+          "river": "Il livello, la portata e la vigilanza piene.",
+          "network": "La bolletta o il comune la indica se ce ne sono più di una.",
+          "groundwater": "La profondità dell'acqua nel suolo.",
+          "river_alert": "Livello del fiume da cui si attiva un sensore di allerta. Vuoto: nessuna allerta."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "I servizi pubblici non sono raggiungibili. Riprova più tardi."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "river_alert": {
+        "name": "Fiume oltre la tua soglia"
+      }
+    },
+    "sensor": {
+      "river_level": {
+        "name": "Livello del fiume"
+      },
+      "river_flow": {
+        "name": "Portata del fiume"
+      },
+      "river_trend": {
+        "name": "Tendenza del fiume"
+      },
+      "flood_vigilance": {
+        "name": "Vigilanza piene",
+        "state": {
+          "green": "Verde",
+          "yellow": "Giallo",
+          "orange": "Arancione",
+          "red": "Rosso"
+        }
+      },
+      "tap_water": {
+        "name": "Acqua del rubinetto",
+        "state": {
+          "compliant": "Conforme",
+          "attention": "Da sorvegliare",
+          "non_compliant": "Non conforme"
+        }
+      },
+      "hardness": {
+        "name": "Durezza dell'acqua"
+      },
+      "nitrates": {
+        "name": "Nitrati"
+      },
+      "groundwater_depth": {
+        "name": "Profondità della falda"
+      },
+      "groundwater_level": {
+        "name": "Falda per la stagione",
+        "state": {
+          "very_low": "Molto bassa",
+          "low": "Bassa",
+          "normal": "Normale",
+          "high": "Alta",
+          "very_high": "Molto alta"
+        }
+      },
+      "drought": {
+        "name": "Siccità",
+        "state": {
+          "none": "Nessuna",
+          "vigilance": "Vigilanza",
+          "alert": "Allerta",
+          "reinforced_alert": "Allerta rafforzata",
+          "crisis": "Crisi"
+        }
+      }
+    }
+  }
+}

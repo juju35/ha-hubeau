@@ -1,0 +1,19 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "river_alert": { "default": "mdi:waves", "state": { "on": "mdi:home-flood" } }
+    },
+    "sensor": {
+      "river_level": { "default": "mdi:waves" },
+      "river_flow": { "default": "mdi:waves-arrow-right" },
+      "river_trend": { "default": "mdi:trending-up" },
+      "flood_vigilance": { "default": "mdi:home-flood" },
+      "tap_water": { "default": "mdi:water-check", "state": { "attention": "mdi:water-alert", "non_compliant": "mdi:water-remove" } },
+      "hardness": { "default": "mdi:water-opacity" },
+      "nitrates": { "default": "mdi:test-tube" },
+      "groundwater_depth": { "default": "mdi:arrow-expand-down" },
+      "groundwater_level": { "default": "mdi:water-well" },
+      "drought": { "default": "mdi:water-off", "state": { "none": "mdi:water" } }
+    }
+  }
+}

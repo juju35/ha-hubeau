@@ -1,0 +1,120 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hub'Eau",
+        "description": "Изаберите место чију воду желите да пратите. Мерења долазе из јавних служби Hub'Eau, Vigicrues и VigiEau (само Француска).",
+        "data": {
+          "location": "Место"
+        }
+      },
+      "sources": {
+        "title": "Hub'Eau",
+        "description": "Шта пратити око места {town}, најближе прво. Изаберите — да изоставите извор.",
+        "data": {
+          "river": "Речна станица",
+          "network": "Водоводна мрежа",
+          "groundwater": "Станица подземних вода"
+        },
+        "data_description": {
+          "river": "Њен водостај, проток и упозорење на поплаве.",
+          "network": "Наводи је ваш рачун или општина када их има више.",
+          "groundwater": "Дубина воде у тлу."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Јавне службе нису доступне. Покушајте касније.",
+      "not_in_france": "Ово место није у Француској."
+    },
+    "abort": {
+      "already_configured": "Ово место се већ прати."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Hub'Eau",
+        "data": {
+          "river": "Речна станица",
+          "network": "Водоводна мрежа",
+          "groundwater": "Станица подземних вода",
+          "river_alert": "Ваш праг упозорења"
+        },
+        "data_description": {
+          "river": "Њен водостај, проток и упозорење на поплаве.",
+          "network": "Наводи је ваш рачун или општина када их има више.",
+          "groundwater": "Дубина воде у тлу.",
+          "river_alert": "Водостај од којег се укључује сензор упозорења. Празно: без упозорења."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "Јавне службе нису доступне. Покушајте касније."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "river_alert": {
+        "name": "Река изнад вашег прага"
+      }
+    },
+    "sensor": {
+      "river_level": {
+        "name": "Водостај реке"
+      },
+      "river_flow": {
+        "name": "Проток реке"
+      },
+      "river_trend": {
+        "name": "Тренд реке"
+      },
+      "flood_vigilance": {
+        "name": "Упозорење на поплаве",
+        "state": {
+          "green": "Зелено",
+          "yellow": "Жуто",
+          "orange": "Наранџасто",
+          "red": "Црвено"
+        }
+      },
+      "tap_water": {
+        "name": "Вода из чесме",
+        "state": {
+          "compliant": "Исправна",
+          "attention": "Пратити",
+          "non_compliant": "Неисправна"
+        }
+      },
+      "hardness": {
+        "name": "Тврдоћа воде"
+      },
+      "nitrates": {
+        "name": "Нитрати"
+      },
+      "groundwater_depth": {
+        "name": "Дубина подземних вода"
+      },
+      "groundwater_level": {
+        "name": "Подземне воде за сезону",
+        "state": {
+          "very_low": "Врло ниско",
+          "low": "Ниско",
+          "normal": "Нормално",
+          "high": "Високо",
+          "very_high": "Врло високо"
+        }
+      },
+      "drought": {
+        "name": "Суша",
+        "state": {
+          "none": "Нема",
+          "vigilance": "Опрез",
+          "alert": "Узбуна",
+          "reinforced_alert": "Појачана узбуна",
+          "crisis": "Криза"
+        }
+      }
+    }
+  }
+}

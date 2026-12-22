@@ -1,0 +1,120 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hub'Eau",
+        "description": "Vyberte místo, jehož vodu chcete sledovat. Měření pocházejí z veřejných služeb Hub'Eau, Vigicrues a VigiEau (pouze Francie).",
+        "data": {
+          "location": "Místo"
+        }
+      },
+      "sources": {
+        "title": "Hub'Eau",
+        "description": "Co sledovat v okolí {town}, nejbližší jako první. Zvolte — pro vynechání zdroje.",
+        "data": {
+          "river": "Říční stanice",
+          "network": "Vodovodní síť",
+          "groundwater": "Stanice podzemních vod"
+        },
+        "data_description": {
+          "river": "Hladina, průtok a povodňová výstraha.",
+          "network": "Uvádí ji faktura nebo úřad, má-li jich obec více.",
+          "groundwater": "Hloubka vody v zemi."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Veřejné služby jsou nedostupné. Zkuste to později.",
+      "not_in_france": "Toto místo není ve Francii."
+    },
+    "abort": {
+      "already_configured": "Tato obec se již sleduje."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Hub'Eau",
+        "data": {
+          "river": "Říční stanice",
+          "network": "Vodovodní síť",
+          "groundwater": "Stanice podzemních vod",
+          "river_alert": "Vaše výstražná hladina"
+        },
+        "data_description": {
+          "river": "Hladina, průtok a povodňová výstraha.",
+          "network": "Uvádí ji faktura nebo úřad, má-li jich obec více.",
+          "groundwater": "Hloubka vody v zemi.",
+          "river_alert": "Hladina řeky, od které se zapne výstražný senzor. Prázdné: bez výstrahy."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "Veřejné služby jsou nedostupné. Zkuste to později."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "river_alert": {
+        "name": "Řeka nad vaší výstrahou"
+      }
+    },
+    "sensor": {
+      "river_level": {
+        "name": "Hladina řeky"
+      },
+      "river_flow": {
+        "name": "Průtok řeky"
+      },
+      "river_trend": {
+        "name": "Trend řeky"
+      },
+      "flood_vigilance": {
+        "name": "Povodňová výstraha",
+        "state": {
+          "green": "Zelená",
+          "yellow": "Žlutá",
+          "orange": "Oranžová",
+          "red": "Červená"
+        }
+      },
+      "tap_water": {
+        "name": "Voda z kohoutku",
+        "state": {
+          "compliant": "Vyhovuje",
+          "attention": "Sledovat",
+          "non_compliant": "Nevyhovuje"
+        }
+      },
+      "hardness": {
+        "name": "Tvrdost vody"
+      },
+      "nitrates": {
+        "name": "Dusičnany"
+      },
+      "groundwater_depth": {
+        "name": "Hloubka podzemní vody"
+      },
+      "groundwater_level": {
+        "name": "Podzemní voda na roční období",
+        "state": {
+          "very_low": "Velmi nízká",
+          "low": "Nízká",
+          "normal": "Normální",
+          "high": "Vysoká",
+          "very_high": "Velmi vysoká"
+        }
+      },
+      "drought": {
+        "name": "Sucho",
+        "state": {
+          "none": "Žádné",
+          "vigilance": "Pozornost",
+          "alert": "Výstraha",
+          "reinforced_alert": "Zvýšená výstraha",
+          "crisis": "Krize"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hub'Eau",
+        "description": "Välj platsen vars vatten du vill följa. Mätningarna kommer från de offentliga tjänsterna Hub'Eau, Vigicrues och VigiEau (endast Frankrike).",
+        "data": {
+          "location": "Plats"
+        }
+      },
+      "sources": {
+        "title": "Hub'Eau",
+        "description": "Vad som ska följas runt {town}, det närmaste först. Välj — för att utelämna en källa.",
+        "data": {
+          "river": "Flodstation",
+          "network": "Dricksvattennät",
+          "groundwater": "Grundvattenstation"
+        },
+        "data_description": {
+          "river": "Vattennivå, flöde och översvämningsvarning.",
+          "network": "Din faktura eller kommunen anger det när det finns flera.",
+          "groundwater": "Vattnets djup i marken."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "De offentliga tjänsterna kan inte nås. Försök igen senare.",
+      "not_in_france": "Den här platsen ligger inte i Frankrike."
+    },
+    "abort": {
+      "already_configured": "Den här orten följs redan."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Hub'Eau",
+        "data": {
+          "river": "Flodstation",
+          "network": "Dricksvattennät",
+          "groundwater": "Grundvattenstation",
+          "river_alert": "Din larmnivå"
+        },
+        "data_description": {
+          "river": "Vattennivå, flöde och översvämningsvarning.",
+          "network": "Din faktura eller kommunen anger det när det finns flera.",
+          "groundwater": "Vattnets djup i marken.",
+          "river_alert": "Flodnivå från vilken en larmsensor slås på. Tomt: inget larm."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "De offentliga tjänsterna kan inte nås. Försök igen senare."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "river_alert": {
+        "name": "Flod över din larmnivå"
+      }
+    },
+    "sensor": {
+      "river_level": {
+        "name": "Flodens nivå"
+      },
+      "river_flow": {
+        "name": "Flodens flöde"
+      },
+      "river_trend": {
+        "name": "Flodens trend"
+      },
+      "flood_vigilance": {
+        "name": "Översvämningsvarning",
+        "state": {
+          "green": "Grön",
+          "yellow": "Gul",
+          "orange": "Orange",
+          "red": "Röd"
+        }
+      },
+      "tap_water": {
+        "name": "Kranvatten",
+        "state": {
+          "compliant": "Godkänt",
+          "attention": "Håll koll",
+          "non_compliant": "Ej godkänt"
+        }
+      },
+      "hardness": {
+        "name": "Vattnets hårdhet"
+      },
+      "nitrates": {
+        "name": "Nitrat"
+      },
+      "groundwater_depth": {
+        "name": "Grundvattendjup"
+      },
+      "groundwater_level": {
+        "name": "Grundvatten för årstiden",
+        "state": {
+          "very_low": "Mycket låg",
+          "low": "Låg",
+          "normal": "Normal",
+          "high": "Hög",
+          "very_high": "Mycket hög"
+        }
+      },
+      "drought": {
+        "name": "Torka",
+        "state": {
+          "none": "Ingen",
+          "vigilance": "Vaksamhet",
+          "alert": "Larm",
+          "reinforced_alert": "Skärpt larm",
+          "crisis": "Kris"
+        }
+      }
+    }
+  }
+}

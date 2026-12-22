@@ -9,6 +9,8 @@
 
 from __future__ import annotations
 
+import asyncio
+import json
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
 from typing import Any
@@ -33,6 +35,8 @@ TOWN_URL = "https://geo.api.gouv.fr/communes"
 
 TIMEOUT = aiohttp.ClientTimeout(total=60)
 NOT_FOUND = 404
+# An answer above this size (a year of tap water samples is several megabytes) is parsed out of the event loop.
+BIG_ANSWER = 200_000
 # VigiEau's words -> the states of the drought sensor.
 DROUGHT = {
     "vigilance": DROUGHT_LEVELS[1],
@@ -107,7 +111,10 @@ class WaterApi:
                 if response.status == NOT_FOUND and missing is not None:
                     return missing
                 response.raise_for_status()
-                return await response.json(content_type=None)
+                raw = await response.read()
+            if len(raw) > BIG_ANSWER:
+                return await asyncio.get_running_loop().run_in_executor(None, json.loads, raw)
+            return json.loads(raw)
         except (aiohttp.ClientError, TimeoutError, ValueError) as err:
             raise ApiError(f"{url}: {_reason(err)}") from err
 

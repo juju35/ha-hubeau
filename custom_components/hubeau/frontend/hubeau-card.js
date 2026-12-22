@@ -2,7 +2,7 @@
  * Hub'Eau cards: the river, the tap water, the groundwater and the drought around a place, in one cross-section.
  * Served by the hubeau integration (https://github.com/juju35/ha-hubeau).
  */
-const HUBEAU_CARD_VERSION = '1.0.1';
+const HUBEAU_CARD_VERSION = '1.0.2';
 
 // UI strings, one entry per language (the states are the integration's own words).
 const STRINGS = {
@@ -134,6 +134,7 @@ function waterModel(hass, config) {
   const of = (source) => notes.find((note) => note[2] === source)?.[0] || 'ok';
   return {
     name: hass.devices?.[device]?.name_by_user || hass.devices?.[device]?.name || '',
+    ids: Object.values(own),
     river,
     tap,
     ground,
@@ -332,7 +333,11 @@ class HubeauCard extends HTMLElement {
   }
 
   set hass(hass) {
+    const before = this._hass;
     this._hass = hass;
+    // Home Assistant sends every state of the home: only the ones of the place are looked at.
+    const same = before && this._ids && ['entities', 'devices', 'themes', 'locale', 'language', 'config'].every((key) => before[key] === hass[key]);
+    if (same && this._ids.every((id) => before.states?.[id] === hass.states?.[id])) return;
     this._render();
   }
 
@@ -399,6 +404,7 @@ class HubeauCard extends HTMLElement {
     if (!this._config || !this._hass) return;
     const hass = this._hass;
     const model = waterModel(hass, this._config);
+    this._ids = model?.ids || [];
     const night = this._night();
     const dark = Boolean(hass.themes?.darkMode);
     const sig = JSON.stringify([model, this._config, this._open, this._zoomed, night, dark, cardLanguage(hass)]);

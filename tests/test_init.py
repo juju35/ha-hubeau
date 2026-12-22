@@ -188,3 +188,9 @@ async def test_source_left_out_later_takes_its_entities_away(hass: HomeAssistant
     left = {e.translation_key for e in er.async_entries_for_config_entry(er.async_get(hass), entry.entry_id)}
     assert "river_level" not in left
     assert {"flood_vigilance", "tap_water", "drought"} <= left
+
+
+async def test_big_answer_is_parsed_out_of_the_event_loop(hass: HomeAssistant, services, entry, monkeypatch) -> None:
+    monkeypatch.setattr(api, "BIG_ANSWER", 10)
+    await _setup(hass, entry)
+    assert hass.states.get("sensor.brimeux_tap_water").state == "compliant"

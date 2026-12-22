@@ -12,16 +12,26 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/custom_components/hubeau/brand/icon.png" alt="Hub'Eau" width="120"></p>
 
+<p align="center">
+  <a href="https://hubeau.eaufrance.fr"><img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/images/hubeau.png" alt="Hub'Eau" height="48"></a>&nbsp;&nbsp;
+  <a href="https://www.vigicrues.gouv.fr"><img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/images/vigicrues.png" alt="Vigicrues" height="48"></a>&nbsp;&nbsp;
+  <a href="https://vigieau.gouv.fr"><img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/images/vigieau.png" alt="VigiEau" height="48"></a>
+</p>
+
 Home Assistant integration that follows **the water around your home** in France: the level and flow of the river with its
 flood vigilance, the analysis of the tap water, the depth of the groundwater and the drought restrictions, from public
 open data and without any account. With a **Lovelace card** that shows them all in one cross-section of the ground.
+
+[![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-hubeau&category=integration)
 
 | Card | Type | What it shows |
 |---|---|---|
 | [Hub'Eau](#screenshots) | `custom:hubeau-card` | A cross-section where the river and the groundwater stand at their real level; a tap on a label opens its detail: the river over 48 h, the tap water analysis, the groundwater over 12 months, the restrictions. |
 | [Hub'Eau mini](#mini-card) | `custom:hubeau-mini-card` | The water on two lines, with a zoom to the full card. |
 
-<img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/card.png" alt="The river rising" width="400">
+| Card | Mini card |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/card.png" alt="The river rising" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/mini.png" alt="Mini card" width="400"> |
 
 ## Features
 
@@ -33,45 +43,6 @@ open data and without any account. With a **Lovelace card** that shows them all 
 - **The card**: one cross-section with the river, the well, your house and its trees; the water moves with the readings; the header's river too, and night comes with a dark theme
 - **Mini card**: two lines, a zoom button opens the full card in place
 - Nearby stations found by themselves, everything set up from the interface, 22 languages, no account and no key
-
-## Screenshots
-
-### The river
-
-| Light | Dark |
-|---|---|
-| <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/card.png" alt="The river rising" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/card-dark.png" alt="The river rising, dark" width="400"> |
-| <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/flood.png" alt="Orange flood vigilance" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/flood-dark.png" alt="Orange flood vigilance, dark" width="400"> |
-
-### Tap water, groundwater and drought
-
-| Light | Dark |
-|---|---|
-| <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/tap-water.png" alt="Tap water analysis" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/tap-water-dark.png" alt="Tap water analysis, dark" width="400"> |
-| <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/groundwater.png" alt="Groundwater over 12 months" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/groundwater-dark.png" alt="Groundwater over 12 months, dark" width="400"> |
-| <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/drought.png" alt="Drought restrictions" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/drought-dark.png" alt="Drought restrictions, dark" width="400"> |
-
-### On a narrow column
-
-| Light | Dark |
-|---|---|
-| <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/narrow.png" alt="Narrow card" width="280"> | <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/narrow-dark.png" alt="Narrow card, dark" width="280"> |
-
-### Mini card
-
-| Light | Dark |
-|---|---|
-| <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/mini.png" alt="Mini card" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/mini-dark.png" alt="Mini card, dark" width="400"> |
-| <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/mini-flood.png" alt="Mini card, flood vigilance" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/mini-flood-dark.png" alt="Mini card, flood vigilance, dark" width="400"> |
-| <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/mini-zoom.png" alt="Mini card opened" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/mini-zoom-dark.png" alt="Mini card opened, dark" width="400"> |
-
-### Animation
-
-The water drifts gently in the header and in the cross-section (still with `animations: false`, or when the system asks for reduced motion).
-
-| Light | Dark |
-|---|---|
-| <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/river.gif" alt="River animation" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/river-dark.gif" alt="River animation, dark" width="400"> |
 
 ## Prerequisites
 
@@ -122,7 +93,7 @@ The flood vigilance and the drought restrictions need no choice. Add the integra
 
 Levels are measured from the zero of each station: look at the past floods of yours, in the attributes of **River level**, to choose one.
 
-## Entities
+### Entities
 
 One device per town, named after it. A source left out has no entity.
 
@@ -142,6 +113,8 @@ One device per town, named after it. A source left out has no entity.
 
 The long lists (`history`, `months`, `parameters`, `usages`…) are for the card and are not recorded in the database.
 
+### Automation
+
 A notification when the vigilance leaves green:
 
 ```yaml
@@ -157,7 +130,7 @@ actions:
         river at {{ states('sensor.my_town_river_level') }} m
 ```
 
-## Card
+### Card
 
 The integration serves the card and adds it to **Settings → Dashboards → Resources** (`/hubeau/hubeau-card.js`); with dashboard resources in YAML mode it is loaded on every page instead. There is nothing to copy to `/local/community/`.
 
@@ -180,15 +153,58 @@ type: custom:hubeau-mini-card
 
 "Both": the mini card uses the option in its opened view, and its visual editor offers it too.
 
+### Diagnostics
+
+To report a problem, download the diagnostics from **Settings → Devices & services → Hub'Eau → ⋮ → Download diagnostics** and attach them to the issue (the position of the place is left out).
+
+## Screenshots
+
+### The river
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/card.png" alt="The river rising" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/card-dark.png" alt="The river rising, dark" width="400"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/flood.png" alt="Orange flood vigilance" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/flood-dark.png" alt="Orange flood vigilance, dark" width="400"> |
+
+### Tap water, groundwater and drought
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/tap-water.png" alt="Tap water analysis" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/tap-water-dark.png" alt="Tap water analysis, dark" width="400"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/groundwater.png" alt="Groundwater over 12 months" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/groundwater-dark.png" alt="Groundwater over 12 months, dark" width="400"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/drought.png" alt="Drought restrictions" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/drought-dark.png" alt="Drought restrictions, dark" width="400"> |
+
+### On a narrow column
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/narrow.png" alt="Narrow card" width="280"> | <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/narrow-dark.png" alt="Narrow card, dark" width="280"> |
+
+### Mini card
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/mini.png" alt="Mini card" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/mini-dark.png" alt="Mini card, dark" width="400"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/mini-flood.png" alt="Mini card, flood vigilance" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/mini-flood-dark.png" alt="Mini card, flood vigilance, dark" width="400"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/mini-zoom.png" alt="Mini card opened" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/mini-zoom-dark.png" alt="Mini card opened, dark" width="400"> |
+
+### Animations
+
+The water drifts gently in the header and in the cross-section (still with `animations: false`, or when the system asks for reduced motion).
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/river.gif" alt="River animation" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/screenshots/river-dark.gif" alt="River animation, dark" width="400"> |
+
 ## How it works
 
-| Source | What is read | How often |
-|---|---|---|
-| [Hub'Eau, hydrométrie](https://hubeau.eaufrance.fr/page/api-hydrometrie) | the river's level and flow | 15 minutes |
-| [Vigicrues](https://www.vigicrues.gouv.fr) | the flood vigilance of the nearest section (within 2 km of the station) and the past floods | 30 minutes; a week |
-| [Hub'Eau, qualité de l'eau potable](https://hubeau.eaufrance.fr/page/api-qualite-eau-potable) | the samples of your network over 400 days | 12 hours |
-| [Hub'Eau, piézométrie](https://hubeau.eaufrance.fr/page/api-piezometrie) | the groundwater, live when the station sends it, and 15 years of history | 6 hours |
-| [VigiEau](https://vigieau.gouv.fr) | the restrictions for private persons at your address | 6 hours |
+| | Source | What is read | How often |
+|:---:|---|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/images/hubeau.png" alt="Hub'Eau" width="32"> | [Hub'Eau, hydrométrie](https://hubeau.eaufrance.fr/page/api-hydrometrie) | the river's level and flow | 15 minutes |
+| <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/images/vigicrues.png" alt="Vigicrues" width="16"> | [Vigicrues](https://www.vigicrues.gouv.fr) | the flood vigilance of the nearest section (within 2 km of the station) and the past floods | 30 minutes; a week |
+| <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/images/hubeau.png" alt="Hub'Eau" width="32"> | [Hub'Eau, qualité de l'eau potable](https://hubeau.eaufrance.fr/page/api-qualite-eau-potable) | the samples of your network over 400 days | 12 hours |
+| <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/images/hubeau.png" alt="Hub'Eau" width="32"> | [Hub'Eau, piézométrie](https://hubeau.eaufrance.fr/page/api-piezometrie) | the groundwater, live when the station sends it, and 15 years of history | 6 hours |
+| <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/images/vigieau.png" alt="VigiEau" width="16"> | [VigiEau](https://vigieau.gouv.fr) | the restrictions for private persons at your address | 6 hours |
 
 - The position of the place is sent to these services to find the town, the stations and the restrictions; nothing else is
 - Readings are raw: they can be corrected later, and some stations send them once an hour. A river level older than a day is no longer shown
@@ -197,7 +213,13 @@ type: custom:hubeau-mini-card
 - When a service does not answer, its last values stay for a while, then its entities become unavailable; the others go on
 - **This is not a warning system**: in case of danger, follow [Vigicrues](https://www.vigicrues.gouv.fr) and the authorities
 
-To report a problem, download the diagnostics from **Settings → Devices & services → Hub'Eau → ⋮ → Download diagnostics** and attach them to the issue (the position of the place is left out).
+To debug:
+
+```yaml
+logger:
+  logs:
+    custom_components.hubeau: debug
+```
 
 ## Development
 
@@ -206,6 +228,8 @@ pip install -r requirements_test.txt && pytest
 node --test test/*.test.mjs
 python scripts/screenshots.py   # README captures (Playwright + ffmpeg)
 ```
+
+The card is one classic script, `custom_components/hubeau/frontend/hubeau-card.js`, without a build. The screenshots are rendered by the **Screenshots** workflow on each pull request and committed to its branch by the screenshots bot.
 
 ### Releasing
 

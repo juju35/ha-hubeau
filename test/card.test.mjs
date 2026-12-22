@@ -124,9 +124,18 @@ test('the status: the worst first', () => {
 });
 
 test('a place followed in part shows only its sources', () => {
-  const h = html(render(hass({ river_level: null, river_flow: null, river_trend: null, groundwater_depth: null, groundwater_level: null })));
+  const h = html(render(hass({ river_level: null, river_flow: null, river_trend: null, flood_vigilance: null, groundwater_depth: null, groundwater_level: null })));
   assert.doesNotMatch(h, /data-open="river"|data-open="ground"/);
   assert.match(h, /data-open="tap"/);
+});
+
+test('a flood vigilance without a gauging station has its own section', () => {
+  const none = Object.fromEntries(['river_level', 'river_flow', 'river_trend', 'tap_water', 'groundwater_depth', 'groundwater_level', 'drought'].map((k) => [k, null]));
+  const h = html(render(hass({ ...none, flood_vigilance: ['orange', { section: 'Canche' }] })));
+  assert.match(h, /data-open="river"[^>]*><span class="st">Flood vigilance<\/span><span class="sd">Orange/);
+  assert.match(h, /Canche.*fv f-orange/s);
+  assert.match(h, /lvl-alert/);
+  assert.match(html(render(hass({ ...none, flood_vigilance: ['green', {}] }))), /lvl-ok/);
 });
 
 test('no place yet, another place, a title of your own', () => {

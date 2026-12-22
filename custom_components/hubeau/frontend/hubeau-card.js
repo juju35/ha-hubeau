@@ -130,7 +130,7 @@ function waterModel(hass, config) {
   if (TAP[tap?.state]) notes.push([TAP[tap.state], `${tr(hass, 'tap_water')} · ${tr(hass, tap.state)}`, 'tap']);
   if (DROUGHT[drought?.state]) notes.push([DROUGHT[drought.state], `${tr(hass, 'drought')} · ${tr(hass, drought.state)}`, 'drought']);
   notes.sort((x, y) => (x[0] === 'alert' ? 0 : 1) - (y[0] === 'alert' ? 0 : 1));
-  const any = river?.level != null || tap?.state || ground?.depth != null || drought?.state;
+  const any = river?.level != null || tap?.state || ground?.depth != null || drought?.state || flood;
   const of = (source) => notes.find((note) => note[2] === source)?.[0] || 'ok';
   return {
     name: hass.devices?.[device]?.name_by_user || hass.devices?.[device]?.name || '',
@@ -139,6 +139,7 @@ function waterModel(hass, config) {
     ground,
     drought,
     flood,
+    stretch: state('flood_vigilance')?.attributes?.section || '',
     notes,
     of,
     level: !any ? 'none' : notes[0]?.[0] || 'ok',
@@ -345,6 +346,9 @@ class HubeauCard extends HTMLElement {
 
   connectedCallback() {
     document.addEventListener('click', this._onOutside);
+    // The page's font can come after the first drawing: the title is wider with it, the pill is placed again.
+    this._onFonts ??= () => this._fitPill();
+    document.fonts?.addEventListener?.('loadingdone', this._onFonts);
     if (typeof ResizeObserver !== 'function') return;
     this._resize ??= new ResizeObserver((entries) => {
       const { width } = entries.at(-1).contentRect;
@@ -358,6 +362,7 @@ class HubeauCard extends HTMLElement {
 
   disconnectedCallback() {
     document.removeEventListener('click', this._onOutside);
+    document.fonts?.removeEventListener?.('loadingdone', this._onFonts);
     this._resize?.disconnect();
     this._width = undefined;
     this._fold();
@@ -379,6 +384,13 @@ class HubeauCard extends HTMLElement {
     return theme === 'night' || (theme !== 'day' && Boolean(this._hass.themes?.darkMode));
   }
 
+  // After a drawing: Home Assistant's ha-card draws itself a moment after it is created, nothing has a size before.
+  _fitDrawn() {
+    const drawn = this.shadowRoot.querySelector?.('ha-card')?.updateComplete;
+    if (drawn?.then) drawn.then(() => this._fitPill());
+    else this._fitPill();
+  }
+
   _fitPill() {
     for (const banner of this.shadowRoot.querySelectorAll?.('.banner') || []) placePill(banner, banner.querySelector('.trow'), banner.querySelector('.ground'));
   }
@@ -396,7 +408,7 @@ class HubeauCard extends HTMLElement {
     const body = model ? this._body(model, night) : `<div class="hint">${esc(tr(hass, 'c_none'))}</div>`;
     this.shadowRoot.innerHTML = `<style>${STYLES}</style><ha-card class="lvl-${model?.level || 'none'}${dark ? ' dk' : ''}${animated(this._config) ? ' anim' : ''}">${this._banner(model, night)}${this._compact ? '' : `<div class="body">${body}</div>`}</ha-card>`;
     this._bind(active);
-    this._fitPill();
+    this._fitDrawn();
   }
 
   _banner(model, night) {
@@ -453,6 +465,8 @@ class HubeauCard extends HTMLElement {
     const { river, tap, ground, drought } = m;
     const parts = [
       river && this._section('river', tr(hass, 'c_48h'), river.flood ? tr(hass, river.flood) : '', () => this._river(m)),
+      // The vigilance without a gauging station: a section of its own.
+      !river && m.flood && this._section('river', tr(hass, 'flood_vigilance'), tr(hass, m.flood), () => `${m.stretch ? `<div class="note">${esc(m.stretch)}</div>` : ''}${this._flood(m)}`),
       tap && this._section('tap', tr(hass, 'c_analysis'), tap.sampled_on ? day(hass, tap.sampled_on, { day: 'numeric', month: 'short' }) : '', () => this._tap(tap)),
       ground && this._section('ground', tr(hass, 'c_12m'), ground.state ? tr(hass, ground.state) : '', () => this._ground(ground)),
       drought && this._section('drought', tr(hass, 'c_restrictions'), drought.state ? tr(hass, drought.state) : '', () => this._drought(drought)),
@@ -460,12 +474,16 @@ class HubeauCard extends HTMLElement {
     return parts.filter(Boolean).join('');
   }
 
+  _flood(m) {
+    return m.flood ? `<div class="fv f-${m.flood}"><i></i>${esc(tr(this._hass, 'flood_vigilance'))} · <b>${esc(tr(this._hass, m.flood))}</b></div>` : '';
+  }
+
   _river(m) {
     const hass = this._hass;
     const river = m.river;
     const cell = (name, value, unit) => (value == null ? '' : `<button class="sx" data-more="${esc(river.id)}"><span class="sk">${esc(name)}</span><span class="sv">${esc(value)} <small>${unit}</small></span></button>`);
     const cells = cell(tr(hass, 'c_flow'), river.flow == null ? null : fmt(hass, river.flow, river.flow < 10 ? 1 : 0), 'm³/s') + cell(tr(hass, 'c_trend'), river.trend == null ? null : signed(hass, river.trend, 1), 'cm/h');
-    const flood = m.flood ? `<div class="fv f-${m.flood}"><i></i>${esc(tr(hass, 'flood_vigilance'))} · <b>${esc(tr(hass, m.flood))}</b></div>` : '';
+    const flood = this._flood(m);
     const name = river.station ? `<div class="note">${esc(river.station)}</div>` : '';
     if (river.history.length < 2) return `${name}<div class="b2">${cells}</div>${flood}`;
     const values = river.history.map((p) => p[1]);

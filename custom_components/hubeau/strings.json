@@ -1,0 +1,120 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hub'Eau",
+        "description": "Choose the place whose water to follow. The readings come from the public services Hub'Eau, Vigicrues and VigiEau (France only).",
+        "data": {
+          "location": "Place"
+        }
+      },
+      "sources": {
+        "title": "Hub'Eau",
+        "description": "What to follow around {town}, the nearest first. Choose — to leave a source out.",
+        "data": {
+          "river": "River station",
+          "network": "Tap water network",
+          "groundwater": "Groundwater station"
+        },
+        "data_description": {
+          "river": "Its level, its flow and its flood vigilance.",
+          "network": "Your bill or the town hall names it when the town has several.",
+          "groundwater": "The depth of the water in the ground."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The public services cannot be reached. Try again later.",
+      "not_in_france": "This place is not in France."
+    },
+    "abort": {
+      "already_configured": "This town is already followed."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Hub'Eau",
+        "data": {
+          "river": "River station",
+          "network": "Tap water network",
+          "groundwater": "Groundwater station",
+          "river_alert": "Your alert level"
+        },
+        "data_description": {
+          "river": "Its level, its flow and its flood vigilance.",
+          "network": "Your bill or the town hall names it when the town has several.",
+          "groundwater": "The depth of the water in the ground.",
+          "river_alert": "River level from which an alert sensor turns on. Empty: no alert."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "The public services cannot be reached. Try again later."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "river_alert": {
+        "name": "River over your alert level"
+      }
+    },
+    "sensor": {
+      "river_level": {
+        "name": "River level"
+      },
+      "river_flow": {
+        "name": "River flow"
+      },
+      "river_trend": {
+        "name": "River trend"
+      },
+      "flood_vigilance": {
+        "name": "Flood vigilance",
+        "state": {
+          "green": "Green",
+          "yellow": "Yellow",
+          "orange": "Orange",
+          "red": "Red"
+        }
+      },
+      "tap_water": {
+        "name": "Tap water",
+        "state": {
+          "compliant": "Compliant",
+          "attention": "To watch",
+          "non_compliant": "Not compliant"
+        }
+      },
+      "hardness": {
+        "name": "Water hardness"
+      },
+      "nitrates": {
+        "name": "Nitrates"
+      },
+      "groundwater_depth": {
+        "name": "Groundwater depth"
+      },
+      "groundwater_level": {
+        "name": "Groundwater for the season",
+        "state": {
+          "very_low": "Very low",
+          "low": "Low",
+          "normal": "Normal",
+          "high": "High",
+          "very_high": "Very high"
+        }
+      },
+      "drought": {
+        "name": "Drought",
+        "state": {
+          "none": "None",
+          "vigilance": "Vigilance",
+          "alert": "Alert",
+          "reinforced_alert": "Reinforced alert",
+          "crisis": "Crisis"
+        }
+      }
+    }
+  }
+}

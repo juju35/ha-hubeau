@@ -1,0 +1,120 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hub'Eau",
+        "description": "Wybierz miejsce, którego wodę chcesz śledzić. Pomiary pochodzą z usług publicznych Hub'Eau, Vigicrues i VigiEau (tylko Francja).",
+        "data": {
+          "location": "Miejsce"
+        }
+      },
+      "sources": {
+        "title": "Hub'Eau",
+        "description": "Co śledzić w okolicy {town}, od najbliższych. Wybierz —, aby pominąć źródło.",
+        "data": {
+          "river": "Stacja rzeczna",
+          "network": "Sieć wodociągowa",
+          "groundwater": "Stacja wód gruntowych"
+        },
+        "data_description": {
+          "river": "Poziom, przepływ i ostrzeżenia powodziowe.",
+          "network": "Podaje ją rachunek lub urząd, gdy gmina ma ich kilka.",
+          "groundwater": "Głębokość wody w gruncie."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Usługi publiczne są niedostępne. Spróbuj później.",
+      "not_in_france": "To miejsce nie leży we Francji."
+    },
+    "abort": {
+      "already_configured": "Ta miejscowość jest już śledzona."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Hub'Eau",
+        "data": {
+          "river": "Stacja rzeczna",
+          "network": "Sieć wodociągowa",
+          "groundwater": "Stacja wód gruntowych",
+          "river_alert": "Twój próg alarmowy"
+        },
+        "data_description": {
+          "river": "Poziom, przepływ i ostrzeżenia powodziowe.",
+          "network": "Podaje ją rachunek lub urząd, gdy gmina ma ich kilka.",
+          "groundwater": "Głębokość wody w gruncie.",
+          "river_alert": "Poziom rzeki, od którego włącza się czujnik alarmu. Puste: bez alarmu."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "Usługi publiczne są niedostępne. Spróbuj później."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "river_alert": {
+        "name": "Rzeka powyżej Twojego progu"
+      }
+    },
+    "sensor": {
+      "river_level": {
+        "name": "Poziom rzeki"
+      },
+      "river_flow": {
+        "name": "Przepływ rzeki"
+      },
+      "river_trend": {
+        "name": "Trend rzeki"
+      },
+      "flood_vigilance": {
+        "name": "Ostrzeżenie powodziowe",
+        "state": {
+          "green": "Zielony",
+          "yellow": "Żółty",
+          "orange": "Pomarańczowy",
+          "red": "Czerwony"
+        }
+      },
+      "tap_water": {
+        "name": "Woda z kranu",
+        "state": {
+          "compliant": "Zgodna",
+          "attention": "Do obserwacji",
+          "non_compliant": "Niezgodna"
+        }
+      },
+      "hardness": {
+        "name": "Twardość wody"
+      },
+      "nitrates": {
+        "name": "Azotany"
+      },
+      "groundwater_depth": {
+        "name": "Głębokość wód gruntowych"
+      },
+      "groundwater_level": {
+        "name": "Wody gruntowe jak na porę",
+        "state": {
+          "very_low": "Bardzo nisko",
+          "low": "Nisko",
+          "normal": "W normie",
+          "high": "Wysoko",
+          "very_high": "Bardzo wysoko"
+        }
+      },
+      "drought": {
+        "name": "Susza",
+        "state": {
+          "none": "Brak",
+          "vigilance": "Czujność",
+          "alert": "Alarm",
+          "reinforced_alert": "Alarm wzmocniony",
+          "crisis": "Kryzys"
+        }
+      }
+    }
+  }
+}

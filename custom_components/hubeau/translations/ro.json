@@ -1,0 +1,120 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hub'Eau",
+        "description": "Alegeți locul a cărui apă doriți să o urmăriți. Măsurătorile vin de la serviciile publice Hub'Eau, Vigicrues și VigiEau (doar Franța).",
+        "data": {
+          "location": "Loc"
+        }
+      },
+      "sources": {
+        "title": "Hub'Eau",
+        "description": "Ce să urmăriți în jurul localității {town}, cele mai apropiate primele. Alegeți — pentru a omite o sursă.",
+        "data": {
+          "river": "Stație de râu",
+          "network": "Rețea de apă potabilă",
+          "groundwater": "Stație de apă subterană"
+        },
+        "data_description": {
+          "river": "Nivelul, debitul și vigilența la inundații.",
+          "network": "Factura sau primăria o indică atunci când sunt mai multe.",
+          "groundwater": "Adâncimea apei în sol."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Serviciile publice nu pot fi accesate. Încercați mai târziu.",
+      "not_in_france": "Acest loc nu se află în Franța."
+    },
+    "abort": {
+      "already_configured": "Această localitate este deja urmărită."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Hub'Eau",
+        "data": {
+          "river": "Stație de râu",
+          "network": "Rețea de apă potabilă",
+          "groundwater": "Stație de apă subterană",
+          "river_alert": "Nivelul dvs. de alertă"
+        },
+        "data_description": {
+          "river": "Nivelul, debitul și vigilența la inundații.",
+          "network": "Factura sau primăria o indică atunci când sunt mai multe.",
+          "groundwater": "Adâncimea apei în sol.",
+          "river_alert": "Nivelul râului de la care se activează un senzor de alertă. Gol: fără alertă."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "Serviciile publice nu pot fi accesate. Încercați mai târziu."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "river_alert": {
+        "name": "Râul peste nivelul dvs. de alertă"
+      }
+    },
+    "sensor": {
+      "river_level": {
+        "name": "Nivelul râului"
+      },
+      "river_flow": {
+        "name": "Debitul râului"
+      },
+      "river_trend": {
+        "name": "Tendința râului"
+      },
+      "flood_vigilance": {
+        "name": "Vigilență la inundații",
+        "state": {
+          "green": "Verde",
+          "yellow": "Galben",
+          "orange": "Portocaliu",
+          "red": "Roșu"
+        }
+      },
+      "tap_water": {
+        "name": "Apa de la robinet",
+        "state": {
+          "compliant": "Conformă",
+          "attention": "De urmărit",
+          "non_compliant": "Neconformă"
+        }
+      },
+      "hardness": {
+        "name": "Duritatea apei"
+      },
+      "nitrates": {
+        "name": "Nitrați"
+      },
+      "groundwater_depth": {
+        "name": "Adâncimea apei subterane"
+      },
+      "groundwater_level": {
+        "name": "Apa subterană pentru sezon",
+        "state": {
+          "very_low": "Foarte scăzut",
+          "low": "Scăzut",
+          "normal": "Normal",
+          "high": "Ridicat",
+          "very_high": "Foarte ridicat"
+        }
+      },
+      "drought": {
+        "name": "Secetă",
+        "state": {
+          "none": "Niciuna",
+          "vigilance": "Vigilență",
+          "alert": "Alertă",
+          "reinforced_alert": "Alertă întărită",
+          "crisis": "Criză"
+        }
+      }
+    }
+  }
+}

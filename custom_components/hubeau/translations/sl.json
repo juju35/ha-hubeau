@@ -1,0 +1,120 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hub'Eau",
+        "description": "Izberite kraj, katerega vodo želite spremljati. Meritve prihajajo iz javnih storitev Hub'Eau, Vigicrues in VigiEau (samo Francija).",
+        "data": {
+          "location": "Kraj"
+        }
+      },
+      "sources": {
+        "title": "Hub'Eau",
+        "description": "Kaj spremljati v okolici kraja {town}, najbližje najprej. Izberite — za izpustitev vira.",
+        "data": {
+          "river": "Rečna postaja",
+          "network": "Vodovodno omrežje",
+          "groundwater": "Postaja podzemne vode"
+        },
+        "data_description": {
+          "river": "Vodostaj, pretok in opozorilo na poplave.",
+          "network": "Navaja ga račun ali občina, če jih je več.",
+          "groundwater": "Globina vode v tleh."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Javne storitve niso dosegljive. Poskusite pozneje.",
+      "not_in_france": "Ta kraj ni v Franciji."
+    },
+    "abort": {
+      "already_configured": "Ta kraj se že spremlja."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Hub'Eau",
+        "data": {
+          "river": "Rečna postaja",
+          "network": "Vodovodno omrežje",
+          "groundwater": "Postaja podzemne vode",
+          "river_alert": "Vaša opozorilna raven"
+        },
+        "data_description": {
+          "river": "Vodostaj, pretok in opozorilo na poplave.",
+          "network": "Navaja ga račun ali občina, če jih je več.",
+          "groundwater": "Globina vode v tleh.",
+          "river_alert": "Vodostaj, od katerega se vklopi opozorilni senzor. Prazno: brez opozorila."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "Javne storitve niso dosegljive. Poskusite pozneje."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "river_alert": {
+        "name": "Reka nad vašo ravnjo"
+      }
+    },
+    "sensor": {
+      "river_level": {
+        "name": "Vodostaj reke"
+      },
+      "river_flow": {
+        "name": "Pretok reke"
+      },
+      "river_trend": {
+        "name": "Trend reke"
+      },
+      "flood_vigilance": {
+        "name": "Opozorilo na poplave",
+        "state": {
+          "green": "Zeleno",
+          "yellow": "Rumeno",
+          "orange": "Oranžno",
+          "red": "Rdeče"
+        }
+      },
+      "tap_water": {
+        "name": "Voda iz pipe",
+        "state": {
+          "compliant": "Ustrezna",
+          "attention": "Spremljati",
+          "non_compliant": "Neustrezna"
+        }
+      },
+      "hardness": {
+        "name": "Trdota vode"
+      },
+      "nitrates": {
+        "name": "Nitrati"
+      },
+      "groundwater_depth": {
+        "name": "Globina podzemne vode"
+      },
+      "groundwater_level": {
+        "name": "Podzemna voda za letni čas",
+        "state": {
+          "very_low": "Zelo nizko",
+          "low": "Nizko",
+          "normal": "Normalno",
+          "high": "Visoko",
+          "very_high": "Zelo visoko"
+        }
+      },
+      "drought": {
+        "name": "Suša",
+        "state": {
+          "none": "Ni je",
+          "vigilance": "Pozornost",
+          "alert": "Opozorilo",
+          "reinforced_alert": "Povečano opozorilo",
+          "crisis": "Kriza"
+        }
+      }
+    }
+  }
+}

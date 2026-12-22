@@ -1,0 +1,120 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hub'Eau",
+        "description": "Válassza ki a helyet, amelynek vizét követni szeretné. A mérések a Hub'Eau, a Vigicrues és a VigiEau közszolgáltatásokból származnak (csak Franciaország).",
+        "data": {
+          "location": "Hely"
+        }
+      },
+      "sources": {
+        "title": "Hub'Eau",
+        "description": "Mit kövessen {town} körül, a legközelebbivel kezdve. Válassza a — jelet egy forrás kihagyásához.",
+        "data": {
+          "river": "Folyómérő állomás",
+          "network": "Ivóvízhálózat",
+          "groundwater": "Talajvízmérő állomás"
+        },
+        "data_description": {
+          "river": "Vízállása, vízhozama és árvízi figyelmeztetése.",
+          "network": "A számla vagy a városháza megnevezi, ha több is van.",
+          "groundwater": "A víz mélysége a talajban."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "A közszolgáltatások nem érhetők el. Próbálja később.",
+      "not_in_france": "Ez a hely nem Franciaországban van."
+    },
+    "abort": {
+      "already_configured": "Ezt a települést már követi."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Hub'Eau",
+        "data": {
+          "river": "Folyómérő állomás",
+          "network": "Ivóvízhálózat",
+          "groundwater": "Talajvízmérő állomás",
+          "river_alert": "Az Ön riasztási szintje"
+        },
+        "data_description": {
+          "river": "Vízállása, vízhozama és árvízi figyelmeztetése.",
+          "network": "A számla vagy a városháza megnevezi, ha több is van.",
+          "groundwater": "A víz mélysége a talajban.",
+          "river_alert": "Vízállás, amelytől egy riasztásérzékelő bekapcsol. Üres: nincs riasztás."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "A közszolgáltatások nem érhetők el. Próbálja később."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "river_alert": {
+        "name": "Folyó a riasztási szint felett"
+      }
+    },
+    "sensor": {
+      "river_level": {
+        "name": "Folyó vízállása"
+      },
+      "river_flow": {
+        "name": "Folyó vízhozama"
+      },
+      "river_trend": {
+        "name": "Folyó tendenciája"
+      },
+      "flood_vigilance": {
+        "name": "Árvízi figyelmeztetés",
+        "state": {
+          "green": "Zöld",
+          "yellow": "Sárga",
+          "orange": "Narancs",
+          "red": "Piros"
+        }
+      },
+      "tap_water": {
+        "name": "Csapvíz",
+        "state": {
+          "compliant": "Megfelelő",
+          "attention": "Figyelendő",
+          "non_compliant": "Nem megfelelő"
+        }
+      },
+      "hardness": {
+        "name": "Vízkeménység"
+      },
+      "nitrates": {
+        "name": "Nitrátok"
+      },
+      "groundwater_depth": {
+        "name": "Talajvíz mélysége"
+      },
+      "groundwater_level": {
+        "name": "Talajvíz az évszakhoz képest",
+        "state": {
+          "very_low": "Nagyon alacsony",
+          "low": "Alacsony",
+          "normal": "Normális",
+          "high": "Magas",
+          "very_high": "Nagyon magas"
+        }
+      },
+      "drought": {
+        "name": "Aszály",
+        "state": {
+          "none": "Nincs",
+          "vigilance": "Készenlét",
+          "alert": "Riasztás",
+          "reinforced_alert": "Fokozott riasztás",
+          "crisis": "Válság"
+        }
+      }
+    }
+  }
+}

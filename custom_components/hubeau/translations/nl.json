@@ -1,0 +1,120 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hub'Eau",
+        "description": "Kies de plaats waarvan u het water wilt volgen. De metingen komen van de openbare diensten Hub'Eau, Vigicrues en VigiEau (alleen Frankrijk).",
+        "data": {
+          "location": "Plaats"
+        }
+      },
+      "sources": {
+        "title": "Hub'Eau",
+        "description": "Wat u rond {town} wilt volgen, het dichtstbijzijnde eerst. Kies — om een bron weg te laten.",
+        "data": {
+          "river": "Rivierstation",
+          "network": "Drinkwaternet",
+          "groundwater": "Grondwaterstation"
+        },
+        "data_description": {
+          "river": "De waterstand, het debiet en de hoogwaterwaarschuwing.",
+          "network": "Uw rekening of het gemeentehuis vermeldt het als er meerdere zijn.",
+          "groundwater": "De diepte van het water in de bodem."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "De openbare diensten zijn niet bereikbaar. Probeer het later opnieuw.",
+      "not_in_france": "Deze plaats ligt niet in Frankrijk."
+    },
+    "abort": {
+      "already_configured": "Deze gemeente wordt al gevolgd."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Hub'Eau",
+        "data": {
+          "river": "Rivierstation",
+          "network": "Drinkwaternet",
+          "groundwater": "Grondwaterstation",
+          "river_alert": "Uw alarmniveau"
+        },
+        "data_description": {
+          "river": "De waterstand, het debiet en de hoogwaterwaarschuwing.",
+          "network": "Uw rekening of het gemeentehuis vermeldt het als er meerdere zijn.",
+          "groundwater": "De diepte van het water in de bodem.",
+          "river_alert": "Waterstand vanaf waar een alarmsensor aangaat. Leeg: geen alarm."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "De openbare diensten zijn niet bereikbaar. Probeer het later opnieuw."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "river_alert": {
+        "name": "Rivier boven uw alarmniveau"
+      }
+    },
+    "sensor": {
+      "river_level": {
+        "name": "Waterstand rivier"
+      },
+      "river_flow": {
+        "name": "Rivierdebiet"
+      },
+      "river_trend": {
+        "name": "Riviertrend"
+      },
+      "flood_vigilance": {
+        "name": "Hoogwaterwaarschuwing",
+        "state": {
+          "green": "Groen",
+          "yellow": "Geel",
+          "orange": "Oranje",
+          "red": "Rood"
+        }
+      },
+      "tap_water": {
+        "name": "Kraanwater",
+        "state": {
+          "compliant": "In orde",
+          "attention": "In het oog houden",
+          "non_compliant": "Niet in orde"
+        }
+      },
+      "hardness": {
+        "name": "Waterhardheid"
+      },
+      "nitrates": {
+        "name": "Nitraat"
+      },
+      "groundwater_depth": {
+        "name": "Grondwaterdiepte"
+      },
+      "groundwater_level": {
+        "name": "Grondwater voor het seizoen",
+        "state": {
+          "very_low": "Zeer laag",
+          "low": "Laag",
+          "normal": "Normaal",
+          "high": "Hoog",
+          "very_high": "Zeer hoog"
+        }
+      },
+      "drought": {
+        "name": "Droogte",
+        "state": {
+          "none": "Geen",
+          "vigilance": "Waakzaamheid",
+          "alert": "Alarm",
+          "reinforced_alert": "Verhoogd alarm",
+          "crisis": "Crisis"
+        }
+      }
+    }
+  }
+}

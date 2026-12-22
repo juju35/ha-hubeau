@@ -1,0 +1,120 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hub'Eau",
+        "description": "Elija el lugar cuya agua quiere seguir. Las mediciones proceden de los servicios públicos Hub'Eau, Vigicrues y VigiEau (solo Francia).",
+        "data": {
+          "location": "Lugar"
+        }
+      },
+      "sources": {
+        "title": "Hub'Eau",
+        "description": "Qué seguir alrededor de {town}, lo más cercano primero. Elija — para dejar fuera una fuente.",
+        "data": {
+          "river": "Estación de río",
+          "network": "Red de agua potable",
+          "groundwater": "Estación de aguas subterráneas"
+        },
+        "data_description": {
+          "river": "Su nivel, su caudal y su vigilancia de crecidas.",
+          "network": "Su factura o el ayuntamiento la indica si el municipio tiene varias.",
+          "groundwater": "La profundidad del agua en el suelo."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No se puede acceder a los servicios públicos. Inténtelo más tarde.",
+      "not_in_france": "Este lugar no está en Francia."
+    },
+    "abort": {
+      "already_configured": "Este municipio ya se sigue."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Hub'Eau",
+        "data": {
+          "river": "Estación de río",
+          "network": "Red de agua potable",
+          "groundwater": "Estación de aguas subterráneas",
+          "river_alert": "Su nivel de alerta"
+        },
+        "data_description": {
+          "river": "Su nivel, su caudal y su vigilancia de crecidas.",
+          "network": "Su factura o el ayuntamiento la indica si el municipio tiene varias.",
+          "groundwater": "La profundidad del agua en el suelo.",
+          "river_alert": "Nivel del río a partir del cual se activa un sensor de alerta. Vacío: sin alerta."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "No se puede acceder a los servicios públicos. Inténtelo más tarde."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "river_alert": {
+        "name": "Río por encima de su nivel de alerta"
+      }
+    },
+    "sensor": {
+      "river_level": {
+        "name": "Nivel del río"
+      },
+      "river_flow": {
+        "name": "Caudal del río"
+      },
+      "river_trend": {
+        "name": "Tendencia del río"
+      },
+      "flood_vigilance": {
+        "name": "Vigilancia de crecidas",
+        "state": {
+          "green": "Verde",
+          "yellow": "Amarillo",
+          "orange": "Naranja",
+          "red": "Rojo"
+        }
+      },
+      "tap_water": {
+        "name": "Agua del grifo",
+        "state": {
+          "compliant": "Conforme",
+          "attention": "A vigilar",
+          "non_compliant": "No conforme"
+        }
+      },
+      "hardness": {
+        "name": "Dureza del agua"
+      },
+      "nitrates": {
+        "name": "Nitratos"
+      },
+      "groundwater_depth": {
+        "name": "Profundidad del acuífero"
+      },
+      "groundwater_level": {
+        "name": "Acuífero para la época",
+        "state": {
+          "very_low": "Muy bajo",
+          "low": "Bajo",
+          "normal": "Normal",
+          "high": "Alto",
+          "very_high": "Muy alto"
+        }
+      },
+      "drought": {
+        "name": "Sequía",
+        "state": {
+          "none": "Ninguna",
+          "vigilance": "Vigilancia",
+          "alert": "Alerta",
+          "reinforced_alert": "Alerta reforzada",
+          "crisis": "Crisis"
+        }
+      }
+    }
+  }
+}

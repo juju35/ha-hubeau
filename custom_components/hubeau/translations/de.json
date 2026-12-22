@@ -1,0 +1,120 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hub'Eau",
+        "description": "Wählen Sie den Ort, dessen Wasser verfolgt werden soll. Die Messwerte stammen von den öffentlichen Diensten Hub'Eau, Vigicrues und VigiEau (nur Frankreich).",
+        "data": {
+          "location": "Ort"
+        }
+      },
+      "sources": {
+        "title": "Hub'Eau",
+        "description": "Was rund um {town} verfolgt werden soll, das Nächste zuerst. Wählen Sie —, um eine Quelle auszulassen.",
+        "data": {
+          "river": "Flussstation",
+          "network": "Trinkwassernetz",
+          "groundwater": "Grundwassermessstelle"
+        },
+        "data_description": {
+          "river": "Pegel, Abfluss und Hochwasserwarnung.",
+          "network": "Ihre Rechnung oder das Rathaus nennt es, wenn die Gemeinde mehrere hat.",
+          "groundwater": "Die Tiefe des Wassers im Boden."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Die öffentlichen Dienste sind nicht erreichbar. Versuchen Sie es später erneut.",
+      "not_in_france": "Dieser Ort liegt nicht in Frankreich."
+    },
+    "abort": {
+      "already_configured": "Diese Gemeinde wird bereits verfolgt."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Hub'Eau",
+        "data": {
+          "river": "Flussstation",
+          "network": "Trinkwassernetz",
+          "groundwater": "Grundwassermessstelle",
+          "river_alert": "Ihre Warnschwelle"
+        },
+        "data_description": {
+          "river": "Pegel, Abfluss und Hochwasserwarnung.",
+          "network": "Ihre Rechnung oder das Rathaus nennt es, wenn die Gemeinde mehrere hat.",
+          "groundwater": "Die Tiefe des Wassers im Boden.",
+          "river_alert": "Flusspegel, ab dem ein Warnsensor angeht. Leer: keine Warnung."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "Die öffentlichen Dienste sind nicht erreichbar. Versuchen Sie es später erneut."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "river_alert": {
+        "name": "Fluss über Ihrer Warnschwelle"
+      }
+    },
+    "sensor": {
+      "river_level": {
+        "name": "Flusspegel"
+      },
+      "river_flow": {
+        "name": "Abfluss"
+      },
+      "river_trend": {
+        "name": "Flusstendenz"
+      },
+      "flood_vigilance": {
+        "name": "Hochwasserwarnung",
+        "state": {
+          "green": "Grün",
+          "yellow": "Gelb",
+          "orange": "Orange",
+          "red": "Rot"
+        }
+      },
+      "tap_water": {
+        "name": "Leitungswasser",
+        "state": {
+          "compliant": "Einwandfrei",
+          "attention": "Zu beobachten",
+          "non_compliant": "Nicht einwandfrei"
+        }
+      },
+      "hardness": {
+        "name": "Wasserhärte"
+      },
+      "nitrates": {
+        "name": "Nitrat"
+      },
+      "groundwater_depth": {
+        "name": "Grundwassertiefe"
+      },
+      "groundwater_level": {
+        "name": "Grundwasser zur Jahreszeit",
+        "state": {
+          "very_low": "Sehr niedrig",
+          "low": "Niedrig",
+          "normal": "Normal",
+          "high": "Hoch",
+          "very_high": "Sehr hoch"
+        }
+      },
+      "drought": {
+        "name": "Dürre",
+        "state": {
+          "none": "Keine",
+          "vigilance": "Wachsamkeit",
+          "alert": "Alarm",
+          "reinforced_alert": "Erhöhter Alarm",
+          "crisis": "Krise"
+        }
+      }
+    }
+  }
+}

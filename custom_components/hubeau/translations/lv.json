@@ -1,0 +1,120 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hub'Eau",
+        "description": "Izvēlieties vietu, kuras ūdenim sekot. Mērījumi nāk no publiskajiem dienestiem Hub'Eau, Vigicrues un VigiEau (tikai Francija).",
+        "data": {
+          "location": "Vieta"
+        }
+      },
+      "sources": {
+        "title": "Hub'Eau",
+        "description": "Kam sekot ap {town}, tuvākais vispirms. Izvēlieties —, lai avotu izlaistu.",
+        "data": {
+          "river": "Upes stacija",
+          "network": "Dzeramā ūdens tīkls",
+          "groundwater": "Gruntsūdens stacija"
+        },
+        "data_description": {
+          "river": "Līmenis, caurplūdums un plūdu brīdinājums.",
+          "network": "To norāda rēķins vai pašvaldība, ja to ir vairāki.",
+          "groundwater": "Ūdens dziļums zemē."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Publiskie dienesti nav sasniedzami. Mēģiniet vēlāk.",
+      "not_in_france": "Šī vieta nav Francijā."
+    },
+    "abort": {
+      "already_configured": "Šai apdzīvotajai vietai jau seko."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Hub'Eau",
+        "data": {
+          "river": "Upes stacija",
+          "network": "Dzeramā ūdens tīkls",
+          "groundwater": "Gruntsūdens stacija",
+          "river_alert": "Jūsu brīdinājuma līmenis"
+        },
+        "data_description": {
+          "river": "Līmenis, caurplūdums un plūdu brīdinājums.",
+          "network": "To norāda rēķins vai pašvaldība, ja to ir vairāki.",
+          "groundwater": "Ūdens dziļums zemē.",
+          "river_alert": "Upes līmenis, no kura ieslēdzas brīdinājuma sensors. Tukšs: bez brīdinājuma."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "Publiskie dienesti nav sasniedzami. Mēģiniet vēlāk."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "river_alert": {
+        "name": "Upe virs jūsu līmeņa"
+      }
+    },
+    "sensor": {
+      "river_level": {
+        "name": "Upes līmenis"
+      },
+      "river_flow": {
+        "name": "Upes caurplūdums"
+      },
+      "river_trend": {
+        "name": "Upes tendence"
+      },
+      "flood_vigilance": {
+        "name": "Plūdu brīdinājums",
+        "state": {
+          "green": "Zaļš",
+          "yellow": "Dzeltens",
+          "orange": "Oranžs",
+          "red": "Sarkans"
+        }
+      },
+      "tap_water": {
+        "name": "Krāna ūdens",
+        "state": {
+          "compliant": "Atbilst",
+          "attention": "Jāuzrauga",
+          "non_compliant": "Neatbilst"
+        }
+      },
+      "hardness": {
+        "name": "Ūdens cietība"
+      },
+      "nitrates": {
+        "name": "Nitrāti"
+      },
+      "groundwater_depth": {
+        "name": "Gruntsūdens dziļums"
+      },
+      "groundwater_level": {
+        "name": "Gruntsūdens sezonai",
+        "state": {
+          "very_low": "Ļoti zems",
+          "low": "Zems",
+          "normal": "Normāls",
+          "high": "Augsts",
+          "very_high": "Ļoti augsts"
+        }
+      },
+      "drought": {
+        "name": "Sausums",
+        "state": {
+          "none": "Nav",
+          "vigilance": "Modrība",
+          "alert": "Trauksme",
+          "reinforced_alert": "Pastiprināta trauksme",
+          "crisis": "Krīze"
+        }
+      }
+    }
+  }
+}

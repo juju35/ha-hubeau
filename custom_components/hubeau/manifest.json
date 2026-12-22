@@ -1,0 +1,15 @@
+{
+  "domain": "hubeau",
+  "name": "Hub'Eau",
+  "after_dependencies": ["frontend", "lovelace"],
+  "categories": ["water", "weather_alerts.public_warnings"],
+  "codeowners": ["@juju35"],
+  "config_flow": true,
+  "dependencies": ["http"],
+  "documentation": "https://github.com/juju35/ha-hubeau",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/juju35/ha-hubeau/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

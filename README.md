@@ -70,7 +70,9 @@ Or manually:
 
 ### Manual
 
-Copy `custom_components/hubeau/` to `/config/custom_components/hubeau/`, then restart Home Assistant.
+1. Download `hubeau.zip` from the [latest release](https://github.com/juju35/ha-hubeau/releases/latest)
+2. Extract it to `/config/custom_components/hubeau/`
+3. Restart Home Assistant and add the **Hub'Eau** integration
 <!-- ha-marketplace:exclude-end -->
 
 ## Configuration
@@ -134,7 +136,18 @@ actions:
 
 The integration serves the card and adds it to **Settings → Dashboards → Resources** (`/hubeau/hubeau-card.js`); with dashboard resources in YAML mode it is loaded on every page instead. There is nothing to copy to `/local/community/`.
 
-Add it from the card picker, or in YAML:
+#### Card types
+
+| Card | Type |
+|---|---|
+| Hub'Eau | `custom:hubeau-card` |
+| Hub'Eau mini | `custom:hubeau-mini-card` |
+
+#### Visual editor
+
+Edit a dashboard, click **Add card** and search for **Hub'Eau**. Choose the town when you follow several, a title, the sky of the illustration and the animations: every option is there, for both cards.
+
+#### Minimal
 
 ```yaml
 type: custom:hubeau-card
@@ -144,12 +157,24 @@ type: custom:hubeau-card
 type: custom:hubeau-mini-card
 ```
 
-| Option | Card | Default | Description |
-|---|---|---|---|
-| `device` | both | the first town | The town shown, when several are followed (a device id; the visual editor lists them) |
-| `title` | both | the town | Title of the header |
-| `illustration_theme` | both | `auto` | `auto` (night with a dark theme), `day` or `night` |
-| `animations` | both | `true` | The water drifting |
+#### Full options
+
+```yaml
+type: custom:hubeau-card        # or custom:hubeau-mini-card, with the same options
+device: 0123456789abcdef0123456789abcdef
+title: The river
+illustration_theme: auto
+animations: true
+```
+
+#### Options reference
+
+| Option | Card | Type | Default | Description |
+|---|---|---|---|---|
+| `device` | both | string | the first town | The town shown, when several are followed (a device id; the visual editor lists them) |
+| `title` | both | string | the town | Title of the header |
+| `illustration_theme` | both | string | `auto` | `auto` (night with a dark theme), `day` or `night` |
+| `animations` | both | boolean | `true` | The water drifting |
 
 "Both": the mini card uses the option in its opened view, and its visual editor offers it too.
 
@@ -201,7 +226,7 @@ The water drifts gently in the header and in the cross-section (still with `anim
 | | Source | What is read | How often |
 |:---:|---|---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/images/hubeau.png" alt="Hub'Eau" width="32"> | [Hub'Eau, hydrométrie](https://hubeau.eaufrance.fr/page/api-hydrometrie) | the river's level and flow | 15 minutes |
-| <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/images/vigicrues.png" alt="Vigicrues" width="16"> | [Vigicrues](https://www.vigicrues.gouv.fr) | the flood vigilance of the nearest section (within 2 km of the station) and the past floods | 30 minutes; a week |
+| <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/images/vigicrues.png" alt="Vigicrues" width="16"> | [Vigicrues](https://www.vigicrues.gouv.fr) | the flood vigilance of the nearest section (within 2 km of the station, or 10 km of the place when no station is followed) and the past floods | 30 minutes; a week |
 | <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/images/hubeau.png" alt="Hub'Eau" width="32"> | [Hub'Eau, qualité de l'eau potable](https://hubeau.eaufrance.fr/page/api-qualite-eau-potable) | the samples of your network over 400 days | 12 hours |
 | <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/images/hubeau.png" alt="Hub'Eau" width="32"> | [Hub'Eau, piézométrie](https://hubeau.eaufrance.fr/page/api-piezometrie) | the groundwater, live when the station sends it, and 15 years of history | 6 hours |
 | <img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/images/vigieau.png" alt="VigiEau" width="16"> | [VigiEau](https://vigieau.gouv.fr) | the restrictions for private persons at your address | 6 hours |
@@ -243,8 +268,8 @@ The integration and the card follow the language of Home Assistant. Currently su
 
 | Language | Code |
 |---|---|
-| English | `en` |
 | Français | `fr` |
+| English | `en` |
 | Deutsch | `de` |
 | Español | `es` |
 | Српски | `sr` |
@@ -267,13 +292,17 @@ The integration and the card follow the language of Home Assistant. Currently su
 | Latviešu | `lv` |
 | Ελληνικά | `el` |
 
+Contributions for additional languages are welcome!
+
 Names of stations, conclusions of the samples and restrictions are published in French.
+
+## Credits
+
+Data: [Hub'Eau](https://hubeau.eaufrance.fr), [Vigicrues](https://www.vigicrues.gouv.fr), [VigiEau](https://vigieau.gouv.fr) and the [API Géo](https://geo.api.gouv.fr), under the French Open Licence (Etalab). Their names and logos belong to them; this project is not affiliated with any of these services.
 
 ## License
 
 [MIT](https://github.com/juju35/ha-hubeau/blob/main/LICENSE)
-
-Data: Hub'Eau, Vigicrues, VigiEau and the API Géo, under the French Open Licence (Etalab). Not affiliated with any of these services.
 
 ## Support
 

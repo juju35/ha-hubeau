@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.3 - 2026-12-26
+
+### Fixes
+- The dashboard no longer jumps back up when the card is drawn again.
+- The keyboard focus stays on its button when the card is drawn again.
+
 ## 1.0.2 - 2026-12-22
 
 ### Performance

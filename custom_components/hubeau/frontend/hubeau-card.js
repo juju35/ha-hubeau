@@ -2,7 +2,7 @@
  * Hub'Eau cards: the river, the tap water, the groundwater and the drought around a place, in one cross-section.
  * Served by the hubeau integration (https://github.com/juju35/ha-hubeau).
  */
-const HUBEAU_CARD_VERSION = '1.0.2';
+const HUBEAU_CARD_VERSION = '1.0.3';
 
 // UI strings, one entry per language (the states are the integration's own words).
 const STRINGS = {
@@ -400,6 +400,28 @@ class HubeauCard extends HTMLElement {
     for (const banner of this.shadowRoot.querySelectorAll?.('.banner') || []) placePill(banner, banner.querySelector('.trow'), banner.querySelector('.ground'));
   }
 
+  // Writes the card, the same <ha-card> from one draw to the next: a new one stays empty until its own first render, a
+  // moment later, and measuring the status pill or giving the focus back in between would lay the page out without the
+  // card, which moves its scroll position.
+  _fill(html) {
+    const root = this.shadowRoot;
+    const card = root.querySelector('ha-card');
+    const next = card && document.createElement('template');
+    if (next) next.innerHTML = html;
+    const fresh = next?.content.querySelector('ha-card');
+    if (!fresh) {
+      root.innerHTML = html;
+      return;
+    }
+    for (const { name } of [...card.attributes]) card.removeAttribute(name);
+    for (const { name, value } of fresh.attributes) card.setAttribute(name, value);
+    card.replaceChildren(...fresh.childNodes);
+    const nodes = [...next.content.childNodes];
+    for (const node of [...root.childNodes]) if (node !== card) node.remove();
+    card.before(...nodes.slice(0, nodes.indexOf(fresh)));
+    card.after(...nodes.slice(nodes.indexOf(fresh) + 1));
+  }
+
   _render() {
     if (!this._config || !this._hass) return;
     const hass = this._hass;
@@ -412,7 +434,7 @@ class HubeauCard extends HTMLElement {
     this._sig = sig;
     const active = this.shadowRoot.activeElement?.dataset?.k;
     const body = model ? this._body(model, night) : `<div class="hint">${esc(tr(hass, 'c_none'))}</div>`;
-    this.shadowRoot.innerHTML = `<style>${STYLES}</style><ha-card class="lvl-${model?.level || 'none'}${dark ? ' dk' : ''}${animated(this._config) ? ' anim' : ''}">${this._banner(model, night)}${this._compact ? '' : `<div class="body">${body}</div>`}</ha-card>`;
+    this._fill(`<style>${STYLES}</style><ha-card class="lvl-${model?.level || 'none'}${dark ? ' dk' : ''}${animated(this._config) ? ' anim' : ''}">${this._banner(model, night)}${this._compact ? '' : `<div class="body">${body}</div>`}</ha-card>`);
     this._bind(active);
     this._fitDrawn();
   }

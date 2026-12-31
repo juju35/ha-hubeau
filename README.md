@@ -12,6 +12,9 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/custom_components/hubeau/brand/icon.png" alt="Hub'Eau" width="120"></p>
 
+<p align="center">💛 <b>Free and open source.</b> Support my work with a coffee or a <a href="https://github.com/juju35/ha-hubeau">star on GitHub ⭐</a><br>
+<a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="36"></a></p>
+
 <p align="center">
   <a href="https://hubeau.eaufrance.fr"><img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/images/hubeau.png" alt="Hub'Eau" height="48"></a>&nbsp;&nbsp;
   <a href="https://www.vigicrues.gouv.fr"><img src="https://raw.githubusercontent.com/juju35/ha-hubeau/main/images/vigicrues.png" alt="Vigicrues" height="48"></a>&nbsp;&nbsp;

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 - 2026-12-31
 
 ### Features
 - Compare dated nitrate and pesticide results from the selected drinking water network

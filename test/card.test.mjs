@@ -191,3 +191,19 @@ test('another entity of the home does not redraw the card, one of the place does
   card.hass = { ...first, states: { ...first.states, 'sensor.river_level': { state: '1.9', attributes: {} } } };
   assert.notEqual(card._sig, 'kept');
 });
+
+test('tap history compares only quantified readings in the same unit', () => {
+  const { registry } = load();
+  const Card = registry.get('hubeau-card');
+  const card = new Card();
+  card._hass = hass();
+  const html = card._tap({ history: { nitrates: [
+    { date: '2026-10-10', value: 15, unit: 'mg/L' },
+    { date: '2026-09-10', value: 12, unit: 'mg/L' },
+    { date: '2026-08-10', value: 10, unit: 'µg/L' },
+    { date: '2026-07-10', value: null, bound: '<0.1', unit: 'µg/L' },
+  ] } });
+  assert.match(html, /\+3/);
+  assert.doesNotMatch(html, /\+2|\+10/);
+  assert.match(html, /&lt;0.1/);
+});

@@ -72,6 +72,7 @@ def _tap_water(c: WaterCoordinator) -> Attributes:
         "network": c.settings.get(CONF_NETWORK_NAME),
         "sampled_on": water.day if water else None,
         "conclusion": water.conclusion if water else None,
+        "history": water.history if water else {},
         "parameters": water.parameters if water else {},
     }
 

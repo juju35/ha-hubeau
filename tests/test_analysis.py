@@ -129,3 +129,16 @@ def test_distances() -> None:
     west, south, east, north = box(48.0, 2.0, 10)
     assert distance(48.0, west, 48.0, east) == pytest.approx(20, abs=0.1)
     assert distance(south, 2.0, north, 2.0) == pytest.approx(20, abs=0.1)
+
+
+def test_sample_history():
+    rows = [
+        {"date_prelevement": f"2026-12-{n:02}", "code_parametre": "1340", "resultat_numerique": n}
+        for n in range(20, 0, -1)
+    ]
+    rows.insert(0, {**rows[0], "code_parametre": "6276", "resultat_alphanumerique": "<0,1"})
+    water = analysis.tap_water([rows[0], *rows])
+    assert len(water.history["nitrates"]) == 12
+    assert water.history["nitrates"][-1]["value"] == 9
+    assert len(water.history["pesticides"]) == 1
+    assert water.history["pesticides"][0]["value"] is None

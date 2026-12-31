@@ -638,7 +638,21 @@ class HubeauCard extends HTMLElement {
       })
       .join('');
     const head = tap.sampled_on ? `<div class="note">${esc(tr(hass, 'c_sample', { d: day(hass, tap.sampled_on, { day: 'numeric', month: 'long', year: 'numeric' }) }))}${tap.network ? ` · ${esc(tap.network)}` : ''}</div>` : '';
-    return `${head}<div class="box">${rows}${tap.conclusion ? `<p>${esc(tap.conclusion)}</p>` : ''}</div>`;
+    const fmt = new Intl.NumberFormat(cardLanguage(hass), { maximumSignificantDigits: 8, signDisplay: 'exceptZero' });
+    const history = ['nitrates', 'pesticides'].map((key) => {
+      const points = tap.history?.[key] || [];
+      if (points.length < 2) return '';
+      const title = tr(hass, names[key] || `p_${key}`);
+      const lines = points.map((point, i) => {
+        const previous = points[i + 1];
+        const comparable = point.value != null && previous?.value != null && point.unit && previous.unit === point.unit;
+        const delta = comparable ? fmt.format(point.value - previous.value) : '';
+        const reading = point.bound || Number(point.value).toLocaleString(cardLanguage(hass), { maximumSignificantDigits: 8 });
+        return `<div class="row"><span>${esc(day(hass, point.date, { day: 'numeric', month: 'short', year: 'numeric' }))}</span><span class="lim">${esc(delta)}</span><b>${esc(reading)} ${esc(point.unit || '')}</b></div>`;
+      }).join('');
+      return `<details class="box"><summary>${esc(title)} · ${points.length}</summary>${lines}</details>`;
+    }).join('');
+    return `${head}<div class="box">${rows}${tap.conclusion ? `<p>${esc(tap.conclusion)}</p>` : ''}</div>${history}`;
   }
 
   _ground(ground) {

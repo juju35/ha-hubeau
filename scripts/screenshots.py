@@ -222,7 +222,8 @@ customElements.define('ha-icon', class extends HTMLElement {
   attributeChangedCallback() { if (this.isConnected) this.connectedCallback(); }
   connectedCallback() {
     const path = ICONS[this.getAttribute('icon').slice(4)] || '';
-    this.attachShadow({ mode: 'open' }).innerHTML =
+    // Drawn again when the card changes the icon in place.
+    (this.shadowRoot || this.attachShadow({ mode: 'open' })).innerHTML =
       '<style>:host{display:inline-flex}</style><svg viewBox="0 0 24 24" style="width:var(--mdc-icon-size,24px);' +
       'height:var(--mdc-icon-size,24px);fill:currentColor"><path d="' + path + '"/></svg>';
   }

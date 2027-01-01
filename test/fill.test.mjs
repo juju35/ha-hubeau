@@ -93,3 +93,21 @@ test('a redraw writes the card in place', () => {
   draw('new', '2');
   assert.equal(haCard.childNodes.length, 1, 'then removed');
 });
+
+test('a <details> unfolded by the user stays unfolded', () => {
+  const card = new (registry.get('hubeau-card'))();
+  if (!card.shadowRoot) card.attachShadow();
+  const draw = (...keys) => {
+    next = new Node('#root', {}, ...keys.map((key) => new Node('details', { 'data-k': key })));
+    card._fill('');
+  };
+  draw('h-nitrates', 'h-pesticides');
+  const [nitrates, pesticides] = card.shadowRoot.childNodes;
+  pesticides.setAttribute('open', '');
+  draw('h-nitrates', 'h-pesticides');
+  assert.equal(pesticides.hasAttribute('open'), true);
+  assert.equal(nitrates.hasAttribute('open'), false);
+  draw('h-pesticides');
+  assert.equal(card.shadowRoot.childNodes[0], pesticides, 'each one keeps its own node');
+  assert.equal(pesticides.hasAttribute('open'), true);
+});

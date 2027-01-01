@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 - 2026-12-31
+
+### Features
+- Compare dated nitrate and pesticide results from the selected drinking water network
+
+### Fixes
+- The usages of a drought order stay unfolded when a value changes, and the dashboard no longer jumps back up then.
 
 ### Performance
 - The JavaScript files of the release are minified: they are about a quarter smaller, so dashboards download and read them faster. Nothing else changes.

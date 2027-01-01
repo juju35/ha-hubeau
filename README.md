@@ -40,7 +40,7 @@ open data and without any account. With a **Lovelace card** that shows them all 
 
 - **River**: level, flow and trend of the nearest station, every 15 minutes, with **your own alert level** and the past floods as marks
 - **Flood vigilance**: green, yellow, orange or red, for the section of the river your station is on
-- **Tap water**: compliant or not at the last sample, with nitrates, chlorine, hardness, pH, *E. coli*, pesticides and their limits
+- **Tap water**: compliant or not at the last sample, with nitrates, chlorine, hardness, pH, *E. coli*, pesticides and their limits. Expand nitrates or pesticides for up to 12 samples per parameter over 400 days on this network. Signed differences compare consecutive measurements in the same unit. Laboratory bounds and wordings are shown as published and excluded from differences.
 - **Groundwater**: its depth, and whether it is low or high **for the season**, against the same weeks of the past years
 - **Drought**: the level of restriction of your address, the usages concerned and the link to the order
 - **The card**: one cross-section with the river, the well, your house and its trees; the water moves with the readings; the header's river too, and night comes with a dark theme

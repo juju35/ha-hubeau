@@ -86,6 +86,25 @@ PARAMETERS = {
     "e_coli": parameter(0, "<1", "n/(100mL)", "<=0 n/(100mL)"),
     "pesticides": parameter(0.03, "0,03", "µg/L", "<=0,5 µg/L"),
 }
+
+
+def samples(unit: str, *readings: float | str) -> list[dict]:
+    """The past samples of a parameter, the newest first: a number, or the laboratory's text."""
+    return [
+        {
+            "date": f"2026-{12 - i:02d}-09",
+            "value": None if isinstance(reading, str) else reading,
+            "bound": reading if isinstance(reading, str) else None,
+            "unit": unit,
+        }
+        for i, reading in enumerate(readings)
+    ]
+
+
+SAMPLES = {
+    "nitrates": samples("mg/L", 18.2, 17.6, 19.1, 19.1, 16.8, 15.9),
+    "pesticides": samples("µg/L", 0.03, "<0,02", 0.05, 0.04),
+}
 USAGES = [
     {"name": "Watering lawns", "description": "Forbidden."},
     {"name": "Washing the car at home", "description": "Forbidden."},
@@ -122,6 +141,7 @@ def hass_state(scene: str, dark: bool) -> dict:
                 "network": "North valley",
                 "sampled_on": "2026-12-09",
                 "conclusion": "The water distributed meets every limit and reference of quality.",
+                "history": SAMPLES,
                 "parameters": PARAMETERS,
             },
         ),
@@ -160,7 +180,7 @@ def hass_state(scene: str, dark: bool) -> dict:
 # name -> (card type, scene, width, actions)
 SCENES = {
     "card": ("hubeau-card", "rising", 440, []),
-    "tap-water": ("hubeau-card", "calm", 440, [".lb.b"]),
+    "tap-water": ("hubeau-card", "calm", 440, [".lb.b", "[data-k=h-nitrates] summary"]),
     "groundwater": ("hubeau-card", "calm", 440, [".lb.c"]),
     "drought": ("hubeau-card", "drought", 440, [".lb.d"]),
     "flood": ("hubeau-card", "flood", 440, []),
@@ -202,7 +222,8 @@ customElements.define('ha-icon', class extends HTMLElement {
   attributeChangedCallback() { if (this.isConnected) this.connectedCallback(); }
   connectedCallback() {
     const path = ICONS[this.getAttribute('icon').slice(4)] || '';
-    this.attachShadow({ mode: 'open' }).innerHTML =
+    // Drawn again when the card changes the icon in place.
+    (this.shadowRoot || this.attachShadow({ mode: 'open' })).innerHTML =
       '<style>:host{display:inline-flex}</style><svg viewBox="0 0 24 24" style="width:var(--mdc-icon-size,24px);' +
       'height:var(--mdc-icon-size,24px);fill:currentColor"><path d="' + path + '"/></svg>';
   }

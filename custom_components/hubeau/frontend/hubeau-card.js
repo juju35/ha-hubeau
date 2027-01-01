@@ -2,7 +2,7 @@
  * Hub'Eau cards: the river, the tap water, the groundwater and the drought around a place, in one cross-section.
  * Served by the hubeau integration (https://github.com/juju35/ha-hubeau).
  */
-const HUBEAU_CARD_VERSION = '1.0.4';
+const HUBEAU_CARD_VERSION = '1.1.0';
 
 // UI strings, one entry per language (the states are the integration's own words).
 const STRINGS = {
@@ -350,7 +350,10 @@ const rcPatchNode = (a, b) => {
   }
   rcUnbind(a);
   for (const { name, value } of b.attributes) if (a.getAttribute(name) !== value) a.setAttribute(name, value);
-  for (const { name } of [...a.attributes]) if (!b.hasAttribute(name)) a.removeAttribute(name);
+  for (const { name } of [...a.attributes]) {
+    // A <details> unfolded by the user stays so: folding it back would shorten the page, which then jumps up.
+    if (!b.hasAttribute(name) && !(name === 'open' && a.localName === 'details')) a.removeAttribute(name);
+  }
   // A custom element drawn empty fills itself: what it holds is its own.
   if (b.childNodes.length || !a.localName.includes("-")) rcMorphChildren(a, b);
   rcSyncControl(a, b);
@@ -638,7 +641,30 @@ class HubeauCard extends HTMLElement {
       })
       .join('');
     const head = tap.sampled_on ? `<div class="note">${esc(tr(hass, 'c_sample', { d: day(hass, tap.sampled_on, { day: 'numeric', month: 'long', year: 'numeric' }) }))}${tap.network ? ` · ${esc(tap.network)}` : ''}</div>` : '';
-    return `${head}<div class="box">${rows}${tap.conclusion ? `<p>${esc(tap.conclusion)}</p>` : ''}</div>`;
+    // One formatter for every line: making one costs far more than using it.
+    const number = new Intl.NumberFormat(cardLanguage(hass), { maximumSignificantDigits: 8 });
+    const dates = new Intl.DateTimeFormat(cardLanguage(hass), { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+    const when = (value) => {
+      const date = new Date(`${value}T12:00:00Z`);
+      return Number.isNaN(date.getTime()) ? String(value) : dates.format(date);
+    };
+    const change = (v) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${number.format(Math.abs(v))}`;
+    const history = ['nitrates', 'pesticides'].map((key) => {
+      const points = tap.history?.[key] || [];
+      if (points.length < 2) return '';
+      const title = tr(hass, names[key] || `p_${key}`);
+      const lines = points.map((point, i) => {
+        const previous = points[i + 1];
+        const comparable = point.value != null && previous?.value != null && point.unit && previous.unit === point.unit;
+        const delta = comparable ? change(point.value - previous.value) : '';
+        // The laboratory's own words: a bound ("<0,1") has a unit, a wording ("Traces") has none.
+        const reading = point.bound || number.format(point.value);
+        const unit = point.unit && (!point.bound || /^[<>≤≥]/.test(point.bound)) ? ` ${point.unit}` : '';
+        return `<div class="row"><span>${esc(when(point.date))}</span><span class="lim">${esc(delta)}</span><b>${esc(reading + unit)}</b></div>`;
+      }).join('');
+      return `<details class="box" data-k="h-${key}"><summary>${esc(title)} · ${points.length}</summary>${lines}</details>`;
+    }).join('');
+    return `${head}<div class="box">${rows}${tap.conclusion ? `<p>${esc(tap.conclusion)}</p>` : ''}</div>${history}`;
   }
 
   _ground(ground) {
@@ -764,6 +790,7 @@ const STYLES = `
   .st { flex: 1; min-width: 0; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--secondary-text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sd { flex: none; font-size: 12px; color: var(--secondary-text-color); }
   .box { border-radius: 10px; padding: 10px 12px; background: var(--bg); font-size: 13px; color: var(--primary-text-color); }
+  .box + .box { margin-top: 8px; }
   .box p { margin: 8px 0 0; font-size: 12px; line-height: 1.4; color: var(--secondary-text-color); }
   .row { display: flex; align-items: baseline; gap: 10px; min-height: 26px; }
   .row > :first-child { flex: 1; min-width: 0; }

@@ -202,8 +202,13 @@ test('tap history compares only quantified readings in the same unit', () => {
     { date: '2026-09-10', value: 12, unit: 'mg/L' },
     { date: '2026-08-10', value: 10, unit: 'µg/L' },
     { date: '2026-07-10', value: null, bound: '<0.1', unit: 'µg/L' },
+    { date: '2026-06-10', value: null, bound: 'Traces', unit: 'µg/L' },
+    { date: '2026-05-10', value: 8, unit: 'mg/L' },
+    { date: '2026-04-10', value: 9, unit: 'mg/L' },
   ] } });
   assert.match(html, /\+3/);
   assert.doesNotMatch(html, /\+2|\+10/);
-  assert.match(html, /&lt;0.1/);
+  assert.match(html, /&lt;0.1 µg/);
+  assert.match(html, /<b>Traces<\/b>/, 'a wording has no unit');
+  assert.match(html, />−1</, 'the same minus sign as the rest of the card');
 });

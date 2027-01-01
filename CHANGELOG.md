@@ -5,6 +5,9 @@
 ### Features
 - Compare dated nitrate and pesticide results from the selected drinking water network
 
+### Fixes
+- The usages of a drought order stay unfolded when a value changes, and the dashboard no longer jumps back up then.
+
 ### Performance
 - The JavaScript files of the release are minified: they are about a quarter smaller, so dashboards download and read them faster. Nothing else changes.
 - The card shows faster the first time after an update, away from home above all: Home Assistant now sends the files of the integration compressed, 30 KB instead of 100 KB

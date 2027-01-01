@@ -31,6 +31,8 @@ def _replace(services: AiohttpClientMocker, url: str, **answer) -> None:
     services.get(url, **answer)
 
 
+# The mock groundwater steps a little at each new year: a fixed day keeps its season "normal".
+@pytest.mark.freeze_time("2026-12-20 14:00:00")
 async def test_entities(hass: HomeAssistant, services, entry) -> None:
     await _setup(hass, entry)
     assert entry.state is ConfigEntryState.LOADED

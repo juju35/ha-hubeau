@@ -51,6 +51,7 @@ class TapWater:
     state: str | None = None
     day: str | None = None
     conclusion: str | None = None
+    # The last samples of the nitrates and the pesticides, the newest first.
     history: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
     parameters: dict[str, dict[str, Any]] = field(default_factory=dict)
 
@@ -95,6 +96,14 @@ def river(
     return found
 
 
+def _measured(text: str) -> bool:
+    """Whether the laboratory published a number, not a bound ("<0,1") or a wording ("Traces")."""
+    return (
+        not text
+        or number(text.replace(",", ".").replace("\u202f", "").replace("\xa0", "").replace(" ", "")) is not None
+    )
+
+
 def tap_water(rows: list[dict[str, Any]]) -> TapWater:
     """The conformity of the newest sample; rows come the newest first."""
     found = TapWater()
@@ -117,15 +126,16 @@ def tap_water(rows: list[dict[str, Any]]) -> TapWater:
             stamp = str(row.get("date_prelevement") or "")
             sample_id = (key, row.get("code_prelevement") or stamp)
             text = str(row.get("resultat_alphanumerique") or "").strip()
-            bounded = text.startswith(("<", ">", "≤", "≥"))
+            # The number sent along a bound or a wording is 0: it was not measured.
+            measured = _measured(text)
             history = found.history.setdefault(key, [])
-            if stamp and sample_id not in seen and len(history) < 12 and (bounded or value is not None):
+            if stamp and sample_id not in seen and len(history) < 12 and (not measured or value is not None):
                 seen.add(sample_id)
                 history.append(
                     {
                         "date": stamp[:10],
-                        "value": None if bounded else value,
-                        "bound": text if bounded else None,
+                        "value": value if measured else None,
+                        "bound": None if measured else text,
                         "unit": row.get("libelle_unite"),
                     }
                 )

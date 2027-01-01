@@ -131,7 +131,7 @@ def test_distances() -> None:
     assert distance(south, 2.0, north, 2.0) == pytest.approx(20, abs=0.1)
 
 
-def test_sample_history():
+def test_sample_history() -> None:
     rows = [
         {"date_prelevement": f"2026-12-{n:02}", "code_parametre": "1340", "resultat_numerique": n}
         for n in range(20, 0, -1)
@@ -142,3 +142,29 @@ def test_sample_history():
     assert water.history["nitrates"][-1]["value"] == 9
     assert len(water.history["pesticides"]) == 1
     assert water.history["pesticides"][0]["value"] is None
+
+
+def test_sample_history_same_day() -> None:
+    """Two samples of a day are both kept; the same one sent twice counts once."""
+    morning = sample("2026-12-09", "1340", 18.0, code_prelevement="a")
+    evening = sample("2026-12-09", "1340", 17.0, code_prelevement="b")
+    history = analysis.tap_water([evening, morning, morning]).history["nitrates"]
+    assert [point["value"] for point in history] == [17.0, 18.0]
+
+
+@pytest.mark.parametrize(
+    ("text", "value", "bound"),
+    [
+        ("0,03", 0.03, None),
+        ("1 200", 1200.0, None),
+        ("", 0.03, None),
+        ("<0,1", None, "<0,1"),
+        ("N.D.", None, "N.D."),
+        ("Traces", None, "Traces"),
+    ],
+)
+def test_sample_history_wording(text, value, bound) -> None:
+    """A bound or a wording is shown as published, never as the 0 sent along."""
+    row = sample("2026-12-09", "6276", value or 0, resultat_alphanumerique=text)
+    (point,) = analysis.tap_water([row]).history["pesticides"]
+    assert (point["value"], point["bound"]) == (value, bound)
